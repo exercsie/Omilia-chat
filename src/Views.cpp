@@ -1,8 +1,35 @@
 #include "Views.hpp"
 #include "Gui.hpp"
 
+void Views::MenuBarView() {
+    ImGui::SetNextWindowPos(ImVec2(0.0f, 0.0f));
+    ImGui::SetNextWindowSize(ImVec2(MainMeasurements::menu_bar_width_(), MainMeasurements::menu_bar_height_));
+    ImGui::Begin("Menu bar");
+    if(ImGui::BeginMainMenuBar()) {
+        if(ImGui::BeginMenu("More")) {
+            ImGui::MenuItem("Settings");
+
+            ImGui::EndMenu();
+        }
+
+        ImGui::EndMainMenuBar();
+    }
+
+    ImGui::End();
+}
+
 void Views::TextBoxView() {
-    ImGui::Begin("Text");
+    ImGui::SetNextWindowPos(ImVec2(MainMeasurements::side_bar_width_(), MainMeasurements::menu_bar_height_));
+    ImGui::SetNextWindowSize(ImVec2(MainMeasurements::text_box_width_(), MainMeasurements::text_box_height_()));
+    ImGui::Begin("Text", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar);
+
+    ImGui::End();
+}
+
+void Views::SideBarView() {
+    ImGui::SetNextWindowPos(ImVec2(0.0f, MainMeasurements::menu_bar_height_));
+    ImGui::SetNextWindowSize(ImVec2(MainMeasurements::side_bar_width_(), MainMeasurements::side_bar_height_()));
+    ImGui::Begin("Side bar", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar);
 
     ImGui::End();
 }

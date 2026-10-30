@@ -45,7 +45,9 @@ int main() {
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
+        Views::MenuBarView();
         Views::TextBoxView();
+        Views::SideBarView();
 
         ImGui::Render();
         glClear(GL_COLOR_BUFFER_BIT);
