@@ -7,7 +7,9 @@ void Views::MenuBarView() {
     ImGui::Begin("Menu bar");
     if(ImGui::BeginMainMenuBar()) {
         if(ImGui::BeginMenu("More")) {
-            ImGui::MenuItem("Settings");
+            if(ImGui::MenuItem("Settings")) {
+                flags._toggle_settings_view = true;
+            }
 
             ImGui::EndMenu();
         }

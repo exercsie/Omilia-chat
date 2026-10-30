@@ -4,6 +4,7 @@
 #include "../Assets/Fonts/NotoSans/NotoSans.hpp"
 #include "Views.hpp"
 #include "Gui.hpp"
+#include "SettingsView.hpp"
 
 #include <GLFW/glfw3.h>         // gl apis
 
@@ -48,6 +49,7 @@ int main() {
         Views::MenuBarView();
         Views::TextBoxView();
         Views::SideBarView();
+        Settings::SettingsView();
 
         ImGui::Render();
         glClear(GL_COLOR_BUFFER_BIT);

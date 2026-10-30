@@ -2,6 +2,13 @@
 
 #include "../Dependencies/imgui/imgui.h"
 
+struct Flags {
+    bool _toggle_settings_view{ false };
+    bool _show_fps{ false };
+};
+
+inline Flags flags;
+
 namespace MainMeasurements {
     // Constants
     inline constexpr float menu_bar_height_{ 30.0f };
@@ -15,6 +22,14 @@ namespace MainMeasurements {
     inline float side_bar_height_() { return displaySize().y - menu_bar_height_; }
     inline float text_box_width_() { return displaySize().x - side_bar_width_(); }
     inline float text_box_height_() { return side_bar_height_(); }
+}
+
+namespace SubMeasurements {
+    // Constants
+    inline constexpr float settings_pos_x_{ 400.0f };
+    inline constexpr float settings_pos_y_{ 100.0f };
+    inline constexpr float settings_width_{ 1500.0f };
+    inline constexpr float settings_height_{ 1000.0f };
 }
 
 namespace Style {
