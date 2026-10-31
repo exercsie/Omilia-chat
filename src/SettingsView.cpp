@@ -11,7 +11,6 @@ void Settings::SettingsView() {
     ImGui::Begin("Settings", &flags._toggle_settings_view, ImGuiWindowFlags_NoCollapse);
     ImGui::Checkbox("Show Fps", &flags._show_fps);
 
-    showFps();
     ImGui::End();
 }
 
@@ -20,5 +19,7 @@ void Settings::showFps() {
         return;
     }
 
-    ImGui::Text("%f fps", ImGui::GetIO().Framerate);
+    ImGui::SetCursorPosX(SubMeasurements::fps_pos_x_());
+    const auto fps = static_cast<int>(ImGui::GetIO().Framerate);
+    ImGui::Text("%d fps", fps);
 }

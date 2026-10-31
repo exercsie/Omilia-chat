@@ -30,6 +30,9 @@ namespace SubMeasurements {
     inline constexpr float settings_pos_y_{ 100.0f };
     inline constexpr float settings_width_{ 1500.0f };
     inline constexpr float settings_height_{ 1000.0f };
+
+    // Formulas
+    static constexpr float fps_pos_x_() { return MainMeasurements::displaySize().x - 75.0f; }
 }
 
 namespace Style {

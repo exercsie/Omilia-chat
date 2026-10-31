@@ -1,5 +1,6 @@
 #include "Views.hpp"
 #include "Gui.hpp"
+#include "SettingsView.hpp"
 
 void Views::MenuBarView() {
     ImGui::SetNextWindowPos(ImVec2(0.0f, 0.0f));
@@ -14,6 +15,7 @@ void Views::MenuBarView() {
             ImGui::EndMenu();
         }
 
+        Settings::showFps();
         ImGui::EndMainMenuBar();
     }
 
