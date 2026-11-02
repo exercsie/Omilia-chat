@@ -2,13 +2,20 @@
 
 #include "../Dependencies/imgui/imgui.h"
 
-struct Flags {
-    bool _toggle_settings_view{ false };
-    bool _show_fps{ false };
+struct SettingsFlags {
+    bool _show_fps{ true };
     bool _show_test_text{ false };
+    bool _show_number_of_active_windows{ false };
 };
 
-inline Flags flags;
+struct ViewFlags {
+    bool _toggle_settings_main_view{ false };
+    bool _toggle_settings_statistics_view{ false };
+    bool _toggle_settings_miscellaneous_view{ false };
+};
+
+inline SettingsFlags settings_flags;
+inline ViewFlags view_flags;
 
 namespace MainMeasurements {
     // Constants
@@ -31,9 +38,12 @@ namespace SubMeasurements {
     inline constexpr float settings_main_view_width_{ 1500.0f };
     inline constexpr float settings_main_view_height_{ 1000.0f };
 
-    // Formulas
+    // Settings
     static const float fps_pos_x_() { return MainMeasurements::displaySize().x - 75.0f; }
+    static const float active_windows_pos_x_() { return MainMeasurements::displaySize().x - 175.0f; }
+    static const float active_window_pos_x_without_fps_toggled_() { return fps_pos_x_() - 25.0f; }
 
+    // Views
     static const float settings_sidebar_pos_x_() { return settings_main_view_pos_x_; }
     static const float settings_sidebar_pos_y_() { return settings_main_view_pos_y_; }
     static const float settings_sidebar_width_() { return 0.15f * settings_main_view_width_; }

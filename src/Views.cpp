@@ -6,13 +6,14 @@ void Views::MenuBarView() {
     if(ImGui::BeginMainMenuBar()) {
         if(ImGui::BeginMenu("More")) {
             if(ImGui::MenuItem("Settings")) {
-                flags._toggle_settings_view = true;
+                view_flags._toggle_settings_main_view = true;
             }
 
             ImGui::EndMenu();
         }
 
         Options::showFps();
+        Options::showNumberOfActiveWindows();
         ImGui::EndMainMenuBar();
     }
 }
