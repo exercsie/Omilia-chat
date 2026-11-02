@@ -12,7 +12,7 @@ void Views::MenuBarView() {
             ImGui::EndMenu();
         }
 
-        Settings::showFps();
+        Options::showFps();
         ImGui::EndMainMenuBar();
     }
 }

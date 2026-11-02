@@ -49,7 +49,7 @@ int main() {
         Views::MenuBarView();
         Views::TextBoxView();
         Views::SideBarView();
-        Settings::SettingsView();
+        Settings::SettingsMainView();
 
         ImGui::Render();
         glClear(GL_COLOR_BUFFER_BIT);
