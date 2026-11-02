@@ -17,7 +17,6 @@ namespace MainMeasurements {
     inline ImVec2 displaySize() { return ImGui::GetIO().DisplaySize; }
 
     // Main view formulas
-    inline float menu_bar_width_() { return displaySize().x; }
     inline float side_bar_width_() { return 0.15f * displaySize().x; }
     inline float side_bar_height_() { return displaySize().y - menu_bar_height_; }
     inline float text_box_width_() { return displaySize().x - side_bar_width_(); }
@@ -32,7 +31,7 @@ namespace SubMeasurements {
     inline constexpr float settings_height_{ 1000.0f };
 
     // Formulas
-    static constexpr float fps_pos_x_() { return MainMeasurements::displaySize().x - 75.0f; }
+    static const float fps_pos_x_() { return MainMeasurements::displaySize().x - 75.0f; }
 }
 
 namespace Style {
