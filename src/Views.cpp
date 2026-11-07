@@ -18,14 +18,6 @@ void Views::MenuBarView() {
     }
 }
 
-void Views::TextBoxView() {
-    ImGui::SetNextWindowPos(ImVec2(MainMeasurements::side_bar_width_(), MainMeasurements::menu_bar_height_));
-    ImGui::SetNextWindowSize(ImVec2(MainMeasurements::text_box_width_(), MainMeasurements::text_box_height_()));
-    ImGui::Begin("Text", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoBringToFrontOnFocus);
-
-    ImGui::End();
-}
-
 void Views::SideBarView() {
     ImGui::SetNextWindowPos(ImVec2(0.0f, MainMeasurements::menu_bar_height_));
     ImGui::SetNextWindowSize(ImVec2(MainMeasurements::side_bar_width_(), MainMeasurements::side_bar_height_()));

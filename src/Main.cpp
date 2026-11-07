@@ -5,6 +5,7 @@
 #include "Views.hpp"
 #include "Gui.hpp"
 #include "SettingsView.hpp"
+#include "TextBox.hpp"
 
 #include <GLFW/glfw3.h>         // gl apis
 
@@ -46,8 +47,8 @@ int main() {
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
+        TextBox::TextBoxMainView();
         Views::MenuBarView();
-        Views::TextBoxView();
         Views::SideBarView();
         Settings::SettingsMainView();
 

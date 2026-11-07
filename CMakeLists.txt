@@ -23,6 +23,8 @@ add_executable(Omilia_chat
         ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp
         src/SettingsView.cpp
         src/SettingsView.hpp
+        src/TextBox.cpp
+        src/TextBox.hpp
 )
 
 target_include_directories(Omilia_chat PRIVATE

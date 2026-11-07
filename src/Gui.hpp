@@ -2,10 +2,13 @@
 
 #include "../Dependencies/imgui/imgui.h"
 
+#include <string>
+
 struct SettingsFlags {
     bool _show_fps{ true };
     bool _show_test_text{ false };
     bool _show_number_of_active_windows{ false };
+    bool _show_profanity{ true };
 };
 
 struct ViewFlags {
@@ -14,8 +17,14 @@ struct ViewFlags {
     bool _toggle_settings_miscellaneous_view{ false };
 };
 
+struct TextBoxData {
+    char outputBuffer[256];
+    char inputBuffer[256];
+};
+
 inline SettingsFlags settings_flags;
 inline ViewFlags view_flags;
+inline TextBoxData text_box_data;
 
 namespace MainMeasurements {
     // Constants
@@ -27,8 +36,10 @@ namespace MainMeasurements {
     // Main view formulas
     inline float side_bar_width_() { return 0.15f * displaySize().x; }
     inline float side_bar_height_() { return displaySize().y - menu_bar_height_; }
-    inline float text_box_width_() { return displaySize().x - side_bar_width_(); }
-    inline float text_box_height_() { return side_bar_height_(); }
+    inline float text_box_main_view_width_() { return displaySize().x - side_bar_width_(); }
+    inline float text_box_main_view_height_() { return side_bar_height_(); }
+
+    inline float text_box_input_height_() { return displaySize().y - 70; }
 }
 
 namespace SubMeasurements {

@@ -54,6 +54,7 @@ void Settings::SettingsView() {
 
     if(view_flags._toggle_settings_miscellaneous_view) {
         ImGui::Checkbox("Show text", &settings_flags._show_test_text);
+        ImGui::Checkbox("Show profanity", &settings_flags._show_profanity);
     }
 
     ImGui::EndChild();
