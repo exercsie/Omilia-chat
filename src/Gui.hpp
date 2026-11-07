@@ -25,10 +25,15 @@ struct ChatRoomFlags {
     bool _toggle_chat_room_ip_input_popup{ false };
     bool _toggle_start_connection_server{ false };
     bool _toggle_start_connection_client{ false };
+    bool _receive_chat_room_name{ false };
+    bool _send_chat_room_name{ false };
 
     // boolean values to specify who starts as server vs client
     bool _is_create_chat_room_event{ false };
     bool _is_join_chat_room_event{ false };
+
+    bool _is_server{ false };
+    bool _is_client{ false };
 };
 
 struct MainTextData {

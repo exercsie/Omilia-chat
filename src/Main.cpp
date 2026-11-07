@@ -7,6 +7,7 @@
 #include "SettingsView.hpp"
 #include "TextBox.hpp"
 #include "ChatRoomStartUp.hpp"
+#include "Connection.hpp"
 
 #include <GLFW/glfw3.h>         // gl apis
 
@@ -55,8 +56,8 @@ int main() {
         ChatRoomStartUp::enterChatRoomName();
         ChatRoomStartUp::enterPortNumber();
         ChatRoomStartUp::enterIP();
-        ChatRoomStartUp::startConnectionServer();
-        ChatRoomStartUp::startConnectionClient();
+        Connection::startConnectionServer();
+        Connection::startConnectionClient();
         TextBox::TextBoxMainView();
         Views::MenuBarView();
         Views::SideBarView();

@@ -1,4 +1,5 @@
 #include "ServerStartUp.hpp"
+#include "../Connection.hpp"
 
 #include <arpa/inet.h>
 #include <sys/socket.h>
@@ -57,6 +58,8 @@ void Server::listenOnServerFileDescriptor() noexcept {
     }
 
     std::println("Listening on PORT: {}", serverNetworkData.port);
+    std::println("Server file descriptor {}", getServerFileDescriptor());
+    std::println("Client's server file descriptor {}", getClientFileDescriptor());
 }
 
 void Server::acceptConnection() noexcept {
@@ -67,6 +70,8 @@ void Server::acceptConnection() noexcept {
         std::println(std::cerr, "Connection failed!");
         return;
     }
+
+    Connection::fd = serverNetworkData.clientFileDescriptor;
 
     std::println("Connection established on PORT: {}", serverNetworkData.port);
 }

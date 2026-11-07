@@ -32,6 +32,7 @@ add_executable(Omilia_chat
         src/Client/ClientStartUp.hpp
         src/ChatRoomStartUp.cpp
         src/ChatRoomStartUp.hpp
+        src/Connection.hpp
 )
 
 target_include_directories(Omilia_chat PRIVATE

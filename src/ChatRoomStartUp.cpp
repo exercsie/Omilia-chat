@@ -1,6 +1,4 @@
 #include "Gui.hpp"
-#include "Server/ServerStartUp.hpp"
-#include "Client/ClientStartUp.hpp"
 #include "ChatRoomStartUp.hpp"
 #include "../Dependencies/imgui/misc/cpp/imgui_stdlib.h"
 
@@ -61,10 +59,14 @@ bool ChatRoomStartUp::enterPortNumber() {
             ImGui::CloseCurrentPopup();
 
             if(chat_room_flags._is_join_chat_room_event) {
+                chat_room_flags._receive_chat_room_name = true;
                 chat_room_flags._toggle_start_connection_client = true;
+                chat_room_flags._is_client = true;
                 chat_room_flags._is_join_chat_room_event = false;
             } else if(chat_room_flags._is_create_chat_room_event) {
+                chat_room_flags._send_chat_room_name = true;
                 chat_room_flags._toggle_start_connection_server = true;
+                chat_room_flags._is_server = true;
                 chat_room_flags._is_create_chat_room_event = false;
             }
         }
@@ -92,22 +94,4 @@ bool ChatRoomStartUp::enterIP() {
     }
 
     return true;
-}
-
-void ChatRoomStartUp::startConnectionServer() {
-    if(!chat_room_flags._toggle_start_connection_server) {
-        return;
-    }
-
-    Server server(text_box_data.port);
-    chat_room_flags._toggle_start_connection_server = false;
-}
-
-void ChatRoomStartUp::startConnectionClient() {
-    if(!chat_room_flags._toggle_start_connection_client) {
-        return;
-    }
-
-    Client client(text_box_data.ip, text_box_data.port);
-    chat_room_flags._toggle_start_connection_client = false;
 }

@@ -1,4 +1,5 @@
 #include "ClientStartUp.hpp"
+#include "../Connection.hpp"
 
 #include <arpa/inet.h>
 #include <sys/socket.h>
@@ -26,6 +27,7 @@ void Client::createClientSocket() noexcept {
     }
 
     std::println("Socket created!");
+    std::println("Client's socket {}", getClientSocket());
 }
 
 void Client::connectToServer() noexcept {
@@ -45,6 +47,8 @@ void Client::connectToServer() noexcept {
         close(clientNetworkData.sock);
         std::exit(1);
     } 
+
+    Connection::fd = clientNetworkData.sock;
 
     std::println("Connection established on IP: {} and on PORT: {}", clientNetworkData.ip, clientNetworkData.port);
 }
