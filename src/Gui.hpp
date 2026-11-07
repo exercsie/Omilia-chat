@@ -2,6 +2,8 @@
 
 #include "../Dependencies/imgui/imgui.h"
 
+#include <string>           // std::string
+
 struct SettingsFlags {
     bool _show_fps{ true };
     bool _show_test_text{ false };
@@ -20,12 +22,19 @@ struct ViewFlags {
 struct ChatRoomFlags {
     bool _toggle_chat_room_name_input_popup{ false };
     bool _toggle_chat_room_port_number_input_popup{ false };
-    bool _toggle_start_connection{ false };
+    bool _toggle_chat_room_ip_input_popup{ false };
+    bool _toggle_start_connection_server{ false };
+    bool _toggle_start_connection_client{ false };
+
+    // boolean values to specify who starts as server vs client
+    bool _is_create_chat_room_event{ false };
+    bool _is_join_chat_room_event{ false };
 };
 
 struct MainTextData {
     char outputBuffer[256];
     char inputBuffer[256];
+    std::string ip;
     char chatRoomName[16];
     int port{};
 };

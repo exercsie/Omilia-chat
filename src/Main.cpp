@@ -54,6 +54,9 @@ int main() {
 
         ChatRoomStartUp::enterChatRoomName();
         ChatRoomStartUp::enterPortNumber();
+        ChatRoomStartUp::enterIP();
+        ChatRoomStartUp::startConnectionServer();
+        ChatRoomStartUp::startConnectionClient();
         TextBox::TextBoxMainView();
         Views::MenuBarView();
         Views::SideBarView();

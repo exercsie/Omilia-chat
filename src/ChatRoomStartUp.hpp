@@ -2,8 +2,9 @@
 
 namespace ChatRoomStartUp {
     void IntroductionView();
-    void enterChatRoomName();
-    void enterPortNumber();
-    void MenuBarView();
-    void SideBarView();
+    bool enterChatRoomName();
+    bool enterPortNumber();
+    bool enterIP();
+    void startConnectionServer();
+    void startConnectionClient();
 }

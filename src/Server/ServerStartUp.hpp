@@ -1,7 +1,6 @@
 #pragma once
 
 #include <arpa/inet.h>
-#include <cstdint>
 
 class Server {
     #pragma pack(push, 1)

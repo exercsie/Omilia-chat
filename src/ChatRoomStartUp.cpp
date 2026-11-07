@@ -1,6 +1,8 @@
 #include "Gui.hpp"
 #include "Server/ServerStartUp.hpp"
+#include "Client/ClientStartUp.hpp"
 #include "ChatRoomStartUp.hpp"
+#include "../Dependencies/imgui/misc/cpp/imgui_stdlib.h"
 
 #include <print>
 
@@ -12,18 +14,20 @@ void ChatRoomStartUp::IntroductionView() {
 
     ImGui::SetCursorPos(ImVec2(MainMeasurements::introduction_buttons_pos_x_(), MainMeasurements::introduction_buttons_pos_y_()));
     if(ImGui::Button("Start chatroom", ImVec2(300.0f, 125.0f))) {
+        chat_room_flags._is_create_chat_room_event = true;
         chat_room_flags._toggle_chat_room_name_input_popup = true;
     }
     
     ImGui::SameLine();
     if(ImGui::Button("Join chatroom", ImVec2(300.0f, 125.0f))) {
-        view_flags._toggle_introduction_view = false;
+        chat_room_flags._is_join_chat_room_event = true;
+        chat_room_flags._toggle_chat_room_ip_input_popup = true;
     }
     
     ImGui::End();
 }
 
-void ChatRoomStartUp::enterChatRoomName() {
+bool ChatRoomStartUp::enterChatRoomName() {
     if(chat_room_flags._toggle_chat_room_name_input_popup) {
         ImGui::OpenPopup("Chatroom name");
         chat_room_flags._toggle_chat_room_name_input_popup = false;
@@ -40,9 +44,11 @@ void ChatRoomStartUp::enterChatRoomName() {
             
         ImGui::EndPopup();
     }
+
+    return true;
 }
 
-void ChatRoomStartUp::enterPortNumber() {
+bool ChatRoomStartUp::enterPortNumber() {
     if(chat_room_flags._toggle_chat_room_port_number_input_popup) {
         ImGui::OpenPopup("Chatroom port");
         chat_room_flags._toggle_chat_room_port_number_input_popup = false;
@@ -50,13 +56,58 @@ void ChatRoomStartUp::enterPortNumber() {
 
     if(ImGui::BeginPopupModal("Chatroom port")) {
         if(ImGui::InputInt("##", &text_box_data.port, 1, 100, ImGuiInputTextFlags_EnterReturnsTrue)) {
-            chat_room_flags._toggle_start_connection = true;
             view_flags._toggle_introduction_view = false;
-            Server server(text_box_data.port);
             std::println("PORT: {}", text_box_data.port);
+            ImGui::CloseCurrentPopup();
+
+            if(chat_room_flags._is_join_chat_room_event) {
+                chat_room_flags._toggle_start_connection_client = true;
+                chat_room_flags._is_join_chat_room_event = false;
+            } else if(chat_room_flags._is_create_chat_room_event) {
+                chat_room_flags._toggle_start_connection_server = true;
+                chat_room_flags._is_create_chat_room_event = false;
+            }
+        }
+
+        ImGui::EndPopup();
+    }
+
+    return true;
+}
+
+bool ChatRoomStartUp::enterIP() {
+    if(chat_room_flags._toggle_chat_room_ip_input_popup) {
+        ImGui::OpenPopup("Chatroom IP");
+        chat_room_flags._toggle_chat_room_ip_input_popup = false;
+    }
+
+    if(ImGui::BeginPopupModal("Chatroom IP")) {
+        if(ImGui::InputTextWithHint("##", "Enter IP", &text_box_data.ip, ImGuiInputTextFlags_EnterReturnsTrue)) {
+            std::println("{}", text_box_data.ip);
+            chat_room_flags._toggle_chat_room_port_number_input_popup = true;    
             ImGui::CloseCurrentPopup();
         }
 
         ImGui::EndPopup();
     }
+
+    return true;
+}
+
+void ChatRoomStartUp::startConnectionServer() {
+    if(!chat_room_flags._toggle_start_connection_server) {
+        return;
+    }
+
+    Server server(text_box_data.port);
+    chat_room_flags._toggle_start_connection_server = false;
+}
+
+void ChatRoomStartUp::startConnectionClient() {
+    if(!chat_room_flags._toggle_start_connection_client) {
+        return;
+    }
+
+    Client client(text_box_data.ip, text_box_data.port);
+    chat_room_flags._toggle_start_connection_client = false;
 }

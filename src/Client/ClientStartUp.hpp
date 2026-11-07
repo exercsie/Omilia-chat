@@ -2,7 +2,6 @@
 
 #include <arpa/inet.h>
 #include <string>
-#include <cstdint>
 
 class Client {
     #pragma pack(push, 1)
@@ -10,14 +9,14 @@ class Client {
         std::string ip;             // 32 bytes
         sockaddr_in serverAddress;  // 16 bytes
         int sock;                   // 4 bytes
-        std::uint16_t port;         // 2 bytes
+        int port;                   // 4 bytes
     };
     #pragma pack(pop)
 
     networkData clientNetworkData;
 public:
     // constructor
-    explicit Client(const std::string& ip, std::uint16_t p) noexcept : clientNetworkData{ip, {}, -1, p} {
+    explicit Client(const std::string& ip, int p) noexcept : clientNetworkData{ip, {}, -1, p} {
         initialiseClientConnection();
     }
 
