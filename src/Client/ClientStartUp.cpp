@@ -1,0 +1,50 @@
+#include "ClientStartUp.hpp"
+
+#include <arpa/inet.h>
+#include <sys/socket.h>
+#include <unistd.h>
+#include <iostream>
+#include <cstring>
+#include <print>
+
+Client::~Client() noexcept {
+    if(clientNetworkData.sock != -1) {
+        close(clientNetworkData.sock);
+    }
+}
+
+void Client::initialiseClientConnection() noexcept {
+    createClientSocket();
+    connectToServer();
+}
+
+void Client::createClientSocket() noexcept {
+    clientNetworkData.sock = socket(AF_INET, SOCK_STREAM, 0);
+    if(clientNetworkData.sock == -1) {
+        std::println(std::cerr, "Socket creation failed");
+        std::exit(1);
+    }
+
+    std::println("Socket created!");
+}
+
+void Client::connectToServer() noexcept {
+    std::memset(&clientNetworkData.serverAddress, 0, sizeof(clientNetworkData.serverAddress));
+    clientNetworkData.serverAddress.sin_family = AF_INET;
+    clientNetworkData.serverAddress.sin_port = htons(clientNetworkData.port);
+
+    int ipInt = inet_pton(AF_INET, clientNetworkData.ip.c_str(), &clientNetworkData.serverAddress.sin_addr);
+    if(ipInt < 1) {
+        std::println(std::cerr, "Invalid IP");
+        std::exit(1);
+    }
+
+    int connectionEstablished = connect(clientNetworkData.sock, reinterpret_cast<sockaddr*>(&clientNetworkData.serverAddress), sizeof(clientNetworkData.serverAddress));
+    if(connectionEstablished == -1) {
+        std::println(std::cerr, "Connection failed!");
+        close(clientNetworkData.sock);
+        std::exit(1);
+    } 
+
+    std::println("Connection established on IP: {} and on PORT: {}", clientNetworkData.ip, clientNetworkData.port);
+}

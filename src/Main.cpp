@@ -6,6 +6,7 @@
 #include "Gui.hpp"
 #include "SettingsView.hpp"
 #include "TextBox.hpp"
+#include "ChatRoomStartUp.hpp"
 
 #include <GLFW/glfw3.h>         // gl apis
 
@@ -48,10 +49,11 @@ int main() {
         ImGui::NewFrame();
 
         if(view_flags._toggle_introduction_view) {
-            Views::IntroductionView();
+            ChatRoomStartUp::IntroductionView();
         }
 
-        Views::enterChatRoomName();
+        ChatRoomStartUp::enterChatRoomName();
+        ChatRoomStartUp::enterPortNumber();
         TextBox::TextBoxMainView();
         Views::MenuBarView();
         Views::SideBarView();
