@@ -9,22 +9,30 @@ struct SettingsFlags {
     bool _show_test_text{ false };
     bool _show_number_of_active_windows{ false };
     bool _show_profanity{ true };
+    bool _hide_chat_room_name{ false };
 };
 
 struct ViewFlags {
+    bool _toggle_introduction_view{ true };
     bool _toggle_settings_main_view{ false };
     bool _toggle_settings_statistics_view{ false };
     bool _toggle_settings_miscellaneous_view{ false };
 };
 
-struct TextBoxData {
+struct ChatRoomFlags {
+    bool _toggle_chat_room_name_input_popup{ false };
+};
+
+struct MainTextData {
     char outputBuffer[256];
     char inputBuffer[256];
+    char chatRoomName[16];
 };
 
 inline SettingsFlags settings_flags;
 inline ViewFlags view_flags;
-inline TextBoxData text_box_data;
+inline ChatRoomFlags chat_room_flags;
+inline MainTextData text_box_data;
 
 namespace MainMeasurements {
     // Constants
@@ -34,6 +42,9 @@ namespace MainMeasurements {
     inline ImVec2 displaySize() { return ImGui::GetIO().DisplaySize; }
 
     // Main view formulas
+    inline float introduction_buttons_pos_x_() { return displaySize().x / 2 - 300.0f; }
+    inline float introduction_buttons_pos_y_() { return displaySize().y / 2; }
+
     inline float side_bar_width_() { return 0.15f * displaySize().x; }
     inline float side_bar_height_() { return displaySize().y - menu_bar_height_; }
     inline float text_box_main_view_width_() { return displaySize().x - side_bar_width_(); }

@@ -8,7 +8,7 @@ void Settings::SettingsMainView() {
 
     ImGui::SetNextWindowPos(ImVec2(SubMeasurements::settings_main_view_pos_x_, SubMeasurements::settings_main_view_pos_y_), ImGuiCond_Once);
     ImGui::SetNextWindowSize(ImVec2(SubMeasurements::settings_main_view_width_, SubMeasurements::settings_main_view_height_), ImGuiCond_Once);
-    ImGui::Begin("Settings Main View", &view_flags._toggle_settings_main_view, ImGuiWindowFlags_NoCollapse);
+    ImGui::Begin("Settings", &view_flags._toggle_settings_main_view, ImGuiWindowFlags_NoCollapse);
 
     Settings::SettingsSideBar();
     ImGui::SameLine();
@@ -55,6 +55,7 @@ void Settings::SettingsView() {
     if(view_flags._toggle_settings_miscellaneous_view) {
         ImGui::Checkbox("Show text", &settings_flags._show_test_text);
         ImGui::Checkbox("Show profanity", &settings_flags._show_profanity);
+        ImGui::Checkbox("Hide chatroom name", &settings_flags._hide_chat_room_name);
     }
 
     ImGui::EndChild();

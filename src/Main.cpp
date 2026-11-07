@@ -47,6 +47,11 @@ int main() {
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
+        if(view_flags._toggle_introduction_view) {
+            Views::IntroductionView();
+        }
+
+        Views::enterChatRoomName();
         TextBox::TextBoxMainView();
         Views::MenuBarView();
         Views::SideBarView();
