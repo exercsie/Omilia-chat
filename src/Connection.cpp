@@ -1,11 +1,10 @@
-#pragma once
-
 #include "Gui.hpp"
 #include "Client/ClientStartUp.hpp"
 #include "Connection.hpp"
 #include "Server/ServerStartUp.hpp"
 
 #include <array>            // std::array
+#include <cstring>          // std::strcmp
 #include <poll.h>           // poll
 
 void Connection::startConnectionServer() {
@@ -39,7 +38,19 @@ std::array<char, 256> Connection::recvMessage() {
     }
 
     return buffer;
-}   
+}
+
+void Connection::remoteSettingsApplier() {
+    if(std::strcmp(text_box_data.outputBuffer, "/flags:chatRoomNameHide1") == 0) {
+        settings_flags._hide_chat_room_name = true;
+        text_box_data.outputBuffer[0] = '\0';
+    }
+
+    if(std::strcmp(text_box_data.outputBuffer, "/flags:chatRoomNameHide0") == 0) {
+        settings_flags._hide_chat_room_name = false;
+        text_box_data.outputBuffer[0] = '\0';
+    }
+}
 
 bool Connection::hasIncomingMessage() {
     pollfd pfd{};

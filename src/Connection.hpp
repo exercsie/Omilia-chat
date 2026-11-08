@@ -8,5 +8,6 @@ namespace Connection {
     void startConnectionClient();
     void sendMessage(char* msg, int size);
     std::array<char, 256> recvMessage();
+    void remoteSettingsApplier();
     bool hasIncomingMessage();
 }

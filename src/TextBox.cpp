@@ -29,6 +29,7 @@ void TextBox::TextBoxMainView() {
     ImGui::Text("%s", text_box_data.inputBuffer);
 
     receiveMessage();
+    Connection::remoteSettingsApplier();
 
     // display received message
     ImGui::SetCursorPosY(300.0f);

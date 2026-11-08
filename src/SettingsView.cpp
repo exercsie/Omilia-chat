@@ -1,3 +1,4 @@
+#include "Connection.hpp"
 #include "Gui.hpp"
 #include "SettingsView.hpp"
 
@@ -55,7 +56,10 @@ void Settings::SettingsView() {
     if(view_flags._toggle_settings_miscellaneous_view) {
         ImGui::Checkbox("Show text", &settings_flags._show_test_text);
         ImGui::Checkbox("Show profanity", &settings_flags._show_profanity);
-        ImGui::Checkbox("Hide chatroom name", &settings_flags._hide_chat_room_name);
+        if(ImGui::Checkbox("Hide chatroom name", &settings_flags._hide_chat_room_name)) {
+            Connection::sendMessage(settings_flags._hide_chat_room_name ? settings_buffer_flags._flag_hide_chat_room_name_1
+                : settings_buffer_flags._flag_hide_chat_room_name_0, sizeof(settings_buffer_flags._flag_hide_chat_room_name_1));
+        }
     }
 
     ImGui::EndChild();

@@ -12,6 +12,11 @@ struct SettingsFlags {
     bool _hide_chat_room_name{ false };
 };
 
+struct SettingsBufferFlags {
+    char _flag_hide_chat_room_name_1[25]{ "/flags:chatRoomNameHide1" };
+    char _flag_hide_chat_room_name_0[25]{ "/flags:chatRoomNameHide0" };
+};
+
 struct ViewFlags {
     bool _toggle_introduction_view{ true };
     bool _toggle_settings_main_view{ false };
@@ -46,6 +51,7 @@ struct MainTextData {
 };
 
 inline SettingsFlags settings_flags;
+inline SettingsBufferFlags settings_buffer_flags;
 inline ViewFlags view_flags;
 inline ChatRoomFlags chat_room_flags;
 inline MainTextData text_box_data;
