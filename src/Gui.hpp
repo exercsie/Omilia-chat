@@ -40,6 +40,7 @@ struct MainTextData {
     char outputBuffer[256];
     char inputBuffer[256];
     std::string ip;
+    char censoredChatRoomName[7]{ "******" };
     char chatRoomName[16];
     int port{};
 };

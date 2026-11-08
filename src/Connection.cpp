@@ -1,0 +1,52 @@
+#pragma once
+
+#include "Gui.hpp"
+#include "Client/ClientStartUp.hpp"
+#include "Connection.hpp"
+#include "Server/ServerStartUp.hpp"
+
+#include <array>            // std::array
+#include <poll.h>           // poll
+
+void Connection::startConnectionServer() {
+    if(!chat_room_flags._toggle_start_connection_server) {
+        return;
+    }
+    
+    static Server server(text_box_data.port);
+    chat_room_flags._toggle_start_connection_server = false;
+}
+    
+void Connection::startConnectionClient() {
+    if(!chat_room_flags._toggle_start_connection_client) {
+        return;
+    }
+
+    static Client client(text_box_data.ip, text_box_data.port);
+    chat_room_flags._toggle_start_connection_client = false;
+}
+
+void Connection::sendMessage(char* msg, int size) {
+    send(fd, msg, size, 0);
+}
+
+std::array<char, 256> Connection::recvMessage() {
+    std::array<char, 256> buffer{};
+
+    const int bytesRecevied = recv(fd, buffer.data(), buffer.size(), 0);
+    if(bytesRecevied <= 0) {
+        return{};
+    }
+
+    return buffer;
+}   
+
+bool Connection::hasIncomingMessage() {
+    pollfd pfd{};
+    pfd.fd = fd;
+    pfd.events = POLLIN;
+
+    int result = poll(&pfd, 1, 0);
+    
+    return result > 0;
+}

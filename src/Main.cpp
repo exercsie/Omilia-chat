@@ -2,12 +2,12 @@
 #include "../Dependencies/imgui/backends/imgui_impl_glfw.h"
 #include "../Dependencies/imgui/backends/imgui_impl_opengl3.h"
 #include "../Assets/Fonts/NotoSans/NotoSans.hpp"
-#include "Views.hpp"
+#include "ChatRoomStartUp.hpp"
+#include "Connection.hpp"
 #include "Gui.hpp"
 #include "SettingsView.hpp"
 #include "TextBox.hpp"
-#include "ChatRoomStartUp.hpp"
-#include "Connection.hpp"
+#include "Views.hpp"
 
 #include <GLFW/glfw3.h>         // gl apis
 

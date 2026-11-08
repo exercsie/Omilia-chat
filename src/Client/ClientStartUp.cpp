@@ -1,12 +1,12 @@
-#include "ClientStartUp.hpp"
 #include "../Connection.hpp"
+#include "ClientStartUp.hpp"
 
-#include <arpa/inet.h>
-#include <sys/socket.h>
-#include <unistd.h>
-#include <iostream>
-#include <cstring>
-#include <print>
+#include <arpa/inet.h>      // inet_pton
+#include <cstring>          // memset
+#include <iostream>         // std::cerr
+#include <print>            // std::print
+#include <sys/socket.h>     // AF_INET, connet, socket
+#include <unistd.h>         // close
 
 Client::~Client() noexcept {
     if(clientNetworkData.sock != -1) {

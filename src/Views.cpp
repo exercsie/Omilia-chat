@@ -1,6 +1,6 @@
-#include "Views.hpp"
 #include "Gui.hpp"
 #include "SettingsView.hpp"
+#include "Views.hpp"
 
 void Views::MenuBarView() {
     if(ImGui::BeginMainMenuBar()) {

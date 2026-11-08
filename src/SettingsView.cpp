@@ -1,5 +1,5 @@
-#include "SettingsView.hpp"
 #include "Gui.hpp"
+#include "SettingsView.hpp"
 
 void Settings::SettingsMainView() {
     if(!view_flags._toggle_settings_main_view) {
@@ -82,4 +82,9 @@ void Options::showNumberOfActiveWindows() {
     ImGui::SetCursorPosX(activeWindowCursorPosX);
     const auto numberOfActiveWindows = ImGui::GetIO().MetricsActiveWindows;
     ImGui::Text("%d windows", numberOfActiveWindows);
+}
+
+void Options::showChatRoomName() {
+    // Either show chatroom name or censored chatroom name
+    ImGui::Text("Chatroom name: %s", settings_flags._hide_chat_room_name ? text_box_data.censoredChatRoomName : text_box_data.chatRoomName);
 }

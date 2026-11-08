@@ -1,7 +1,6 @@
 #pragma once
 
-#include <arpa/inet.h>
-#include <netinet/in.h>
+#include <netinet/in.h>         // sockaddr_in
 
 class Server {
     struct networkData {

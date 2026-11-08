@@ -1,7 +1,7 @@
 #pragma once
 
-#include <arpa/inet.h>
-#include <string>
+#include <netinet/in.h>     // sockaddr_in
+#include <string>           // std::string
 
 class Client {
     struct networkData {

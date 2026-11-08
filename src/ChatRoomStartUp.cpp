@@ -1,8 +1,8 @@
-#include "Gui.hpp"
 #include "ChatRoomStartUp.hpp"
+#include "Gui.hpp"
 #include "../Dependencies/imgui/misc/cpp/imgui_stdlib.h"
 
-#include <print>
+#include <print>            // std::println
 
 void ChatRoomStartUp::IntroductionView() {
     ImGui::SetNextWindowPos(ImVec2(0.0f, MainMeasurements::menu_bar_height_));
@@ -21,7 +21,7 @@ void ChatRoomStartUp::IntroductionView() {
         chat_room_flags._is_join_chat_room_event = true;
         chat_room_flags._toggle_chat_room_ip_input_popup = true;
     }
-    
+
     ImGui::End();
 }
 

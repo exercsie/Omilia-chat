@@ -1,9 +1,10 @@
-#include "TextBox.hpp"
-#include "Gui.hpp"
 #include "Connection.hpp"
+#include "Gui.hpp"
+#include "SettingsView.hpp"
+#include "TextBox.hpp"
 
-#include <array>
-#include <cstring>
+#include <array>            // std::array
+#include <cstring>          // std::memcpy
 #include <print>            // std::println
 
 void TextBox::TextBoxMainView() {
@@ -11,7 +12,32 @@ void TextBox::TextBoxMainView() {
     ImGui::SetNextWindowSize(ImVec2(MainMeasurements::text_box_main_view_width_(), MainMeasurements::text_box_main_view_height_()));
     ImGui::Begin("Text Box", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoBringToFrontOnFocus);
 
-    // send chatroom name
+    Options::showChatRoomName();
+    sendChatRoomName();
+    receiveChatRoomName();
+
+    ImGui::SetCursorPosY(MainMeasurements::text_box_input_height_());
+    if(ImGui::InputTextWithHint("##", "Type here to chat with friends!", text_box_data.inputBuffer, sizeof(text_box_data.inputBuffer), ImGuiInputTextFlags_EnterReturnsTrue)) {
+        // send message
+        sendMessage();
+        std::println("You sent {}", text_box_data.inputBuffer);
+        ImGui::SetKeyboardFocusHere(-1); // Ensure user's cursor is on the input box after entering a value.
+    }
+    
+    // display user typed message
+    ImGui::SetCursorPosY(270.0f);
+    ImGui::Text("%s", text_box_data.inputBuffer);
+
+    receiveMessage();
+
+    // display received message
+    ImGui::SetCursorPosY(300.0f);
+    ImGui::Text("%s", text_box_data.outputBuffer);
+
+    ImGui::End();
+}
+
+void TextBox::sendChatRoomName() {
     if(chat_room_flags._send_chat_room_name) {
         if(chat_room_flags._is_server) {
             Connection::sendMessage(text_box_data.chatRoomName, sizeof(text_box_data.chatRoomName));
@@ -19,8 +45,9 @@ void TextBox::TextBoxMainView() {
         
         chat_room_flags._send_chat_room_name = false;
     }
+}
 
-    // recv chatroom name
+void TextBox::receiveChatRoomName() {
     if(chat_room_flags._receive_chat_room_name) {
         if(chat_room_flags._is_client) {
             std::array<char, 256> msg = Connection::recvMessage();
@@ -30,19 +57,19 @@ void TextBox::TextBoxMainView() {
 
         chat_room_flags._receive_chat_room_name = false;
     }
+}
 
-    if(settings_flags._hide_chat_room_name) [[ unlikely ]] {
-        ImGui::Text("Chatroom name: *******");
-    } else [[ likely ]] {
-        ImGui::Text("Chatroom name: %s", text_box_data.chatRoomName);
+void TextBox::sendMessage() {
+    Connection::sendMessage(text_box_data.inputBuffer, sizeof(text_box_data.inputBuffer));
+}
+
+void TextBox::receiveMessage() {
+    if(!Connection::hasIncomingMessage()) {
+        return;
     }
 
-    ImGui::SetCursorPosY(MainMeasurements::text_box_input_height_());
-    if(ImGui::InputTextWithHint("##", "Type here to chat with friends!", text_box_data.inputBuffer, sizeof(text_box_data.inputBuffer), ImGuiInputTextFlags_EnterReturnsTrue)) {
-        std::println("you said \"{}\"", text_box_data.inputBuffer);
-        text_box_data.inputBuffer[0] = '\0';
-        ImGui::SetKeyboardFocusHere(-1); // Ensure user's cursor is on the input box after entering a value.
-    }
-
-    ImGui::End();
+    std::array<char, 256> msg = Connection::recvMessage();
+    std::memcpy(text_box_data.outputBuffer, msg.data(), 255);
+    text_box_data.outputBuffer[255] = '\0';
+    std::println("You received {}", text_box_data.outputBuffer);
 }

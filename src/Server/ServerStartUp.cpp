@@ -1,12 +1,11 @@
 #include "ServerStartUp.hpp"
 #include "../Connection.hpp"
 
-#include <arpa/inet.h>
-#include <sys/socket.h>
-#include <iostream>
-#include <unistd.h>
-#include <cstring>
-#include <print>
+#include <cstring>           // memset
+#include <iostream>          // std::cerr
+#include <print>             // std::println
+#include <sys/socket.h>      // bind, accept, listen
+#include <unistd.h>          // close
 
 Server::~Server() noexcept {
     if(serverNetworkData.serverFileDescriptor != -1) {

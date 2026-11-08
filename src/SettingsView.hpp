@@ -9,4 +9,5 @@ namespace Settings {
 namespace Options {
     void showFps();
     void showNumberOfActiveWindows();
+    void showChatRoomName();
 }
