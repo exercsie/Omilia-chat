@@ -17,7 +17,9 @@ void TextBox::TextBoxMainView() {
     receiveChatRoomName();
 
     ImGui::SetCursorPosY(MainMeasurements::text_box_input_height_());
-    if(ImGui::InputTextWithHint("##", "Type here to chat with friends!", text_box_data.inputBuffer, sizeof(text_box_data.inputBuffer), ImGuiInputTextFlags_EnterReturnsTrue)) {
+    if(ImGui::InputTextWithHint("##", "Type here to chat with friends!", text_box_data.buffer, sizeof(text_box_data.buffer), ImGuiInputTextFlags_EnterReturnsTrue)) {
+        std::memcpy(text_box_data.inputBuffer, text_box_data.buffer, 255);
+        text_box_data.buffer[0] = '\0';
         // send message
         sendMessage();
         std::println("You sent {}", text_box_data.inputBuffer);

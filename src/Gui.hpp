@@ -42,6 +42,7 @@ struct ChatRoomFlags {
 };
 
 struct MainTextData {
+    char buffer[256];
     char outputBuffer[256];
     char inputBuffer[256];
     std::string ip;

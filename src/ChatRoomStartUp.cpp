@@ -2,6 +2,7 @@
 #include "Gui.hpp"
 #include "../Dependencies/imgui/misc/cpp/imgui_stdlib.h"
 
+#include <cstring>
 #include <print>            // std::println
 
 void ChatRoomStartUp::IntroductionView() {
@@ -9,6 +10,11 @@ void ChatRoomStartUp::IntroductionView() {
     ImGui::SetNextWindowSize(ImVec2(MainMeasurements::displaySize().x, MainMeasurements::text_box_main_view_height_()));
     ImGui::Begin("Intro", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar
         | ImGuiWindowFlags_NoBringToFrontOnFocus);
+
+    ImGui::SetCursorPos(ImVec2(MainMeasurements::displaySize().x - 300.0f, MainMeasurements::menu_bar_height_));
+    ImGui::Text("PORT %d", text_box_data.port);
+    ImGui::SameLine();
+    ImGui::Text("Chatroom name: %s", text_box_data.chatRoomName);
 
     ImGui::SetCursorPos(ImVec2(MainMeasurements::introduction_buttons_pos_x_(), MainMeasurements::introduction_buttons_pos_y_()));
     if(ImGui::Button("Start chatroom", ImVec2(300.0f, 125.0f))) {
@@ -33,8 +39,10 @@ bool ChatRoomStartUp::enterChatRoomName() {
 
     bool close = true;
     if(ImGui::BeginPopupModal("Chatroom name", &close)) {
-        if(ImGui::InputTextWithHint("##", "Enter chatroom name", text_box_data.chatRoomName, 
-            sizeof(text_box_data.chatRoomName), ImGuiInputTextFlags_EnterReturnsTrue)) {
+        if(ImGui::InputTextWithHint("##", "Enter chatroom name", text_box_data.buffer, 
+            sizeof(text_box_data.buffer), ImGuiInputTextFlags_EnterReturnsTrue)) {
+                std::memcpy(text_box_data.chatRoomName, text_box_data.buffer, 15);
+                text_box_data.buffer[0] = '\0';
                 std::println("Chatroom name {}", text_box_data.chatRoomName);
                 chat_room_flags._toggle_chat_room_port_number_input_popup = true;
                 ImGui::CloseCurrentPopup();
