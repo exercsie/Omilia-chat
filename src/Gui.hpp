@@ -3,6 +3,7 @@
 #include "../Dependencies/imgui/imgui.h"
 
 #include <string>           // std::string
+#include <vector>           // std::vector
 
 struct SettingsFlags {
     bool _show_fps{ true };
@@ -42,6 +43,8 @@ struct ChatRoomFlags {
 };
 
 struct MainTextData {
+    std::vector<std::string> inputMsgsVec;
+    std::vector<std::string> outputMsgsVec;
     char buffer[256];
     char outputBuffer[256];
     char inputBuffer[256];
