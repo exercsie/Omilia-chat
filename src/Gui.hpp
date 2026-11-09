@@ -73,7 +73,9 @@ namespace MainMeasurements {
     inline float text_box_main_view_width_() { return displaySize().x - side_bar_width_(); }
     inline float text_box_main_view_height_() { return side_bar_height_(); }
 
-    inline float text_box_input_height_() { return displaySize().y - 70; }
+    inline float text_box_input_pos_y_() { return displaySize().y - 70; }
+    inline float text_box_width_() { return displaySize().x - side_bar_width_(); }
+    inline float text_box_height_() { return displaySize().y - menu_bar_height_ - 100.0f; }
 }
 
 namespace SubMeasurements {

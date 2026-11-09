@@ -10,13 +10,15 @@
 void TextBox::TextBoxMainView() {
     ImGui::SetNextWindowPos(ImVec2(MainMeasurements::side_bar_width_(), MainMeasurements::menu_bar_height_));
     ImGui::SetNextWindowSize(ImVec2(MainMeasurements::text_box_main_view_width_(), MainMeasurements::text_box_main_view_height_()));
-    ImGui::Begin("Text Box", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoBringToFrontOnFocus);
+    ImGui::Begin("Text Box", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar 
+        | ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoTitleBar);
 
     Options::showChatRoomName();
     sendChatRoomName();
     receiveChatRoomName();
-
-    ImGui::SetCursorPosY(MainMeasurements::text_box_input_height_());
+    textBox();
+    
+    ImGui::SetCursorPosY(MainMeasurements::text_box_input_pos_y_());
     if(ImGui::InputTextWithHint("##", "Type here to chat with friends!", text_box_data.buffer, sizeof(text_box_data.buffer), ImGuiInputTextFlags_EnterReturnsTrue)) {
         std::memcpy(text_box_data.inputBuffer, text_box_data.buffer, 255);
         text_box_data.buffer[0] = '\0';
@@ -26,18 +28,24 @@ void TextBox::TextBoxMainView() {
         ImGui::SetKeyboardFocusHere(-1); // Ensure user's cursor is on the input box after entering a value.
     }
     
+
+    ImGui::End();
+}
+
+void TextBox::textBox() {
+    ImGui::BeginChild("Actual textbox", ImVec2(MainMeasurements::text_box_width_(), MainMeasurements::text_box_height_()), true);
+    
     // display user typed message
-    ImGui::SetCursorPosY(270.0f);
+    ImGui::SetCursorPosY(5.0f);
     ImGui::Text("%s", text_box_data.inputBuffer);
 
     receiveMessage();
     Connection::remoteSettingsApplier();
 
     // display received message
-    ImGui::SetCursorPosY(300.0f);
+    ImGui::SetCursorPosY(30.0f);
     ImGui::Text("%s", text_box_data.outputBuffer);
-
-    ImGui::End();
+    ImGui::EndChild();
 }
 
 void TextBox::sendChatRoomName() {

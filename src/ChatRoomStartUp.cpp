@@ -2,7 +2,7 @@
 #include "Gui.hpp"
 #include "../Dependencies/imgui/misc/cpp/imgui_stdlib.h"
 
-#include <cstring>
+#include <cstring>          // std::memcpy
 #include <print>            // std::println
 
 void ChatRoomStartUp::IntroductionView() {
@@ -26,6 +26,11 @@ void ChatRoomStartUp::IntroductionView() {
     if(ImGui::Button("Join chatroom", ImVec2(300.0f, 125.0f))) {
         chat_room_flags._is_join_chat_room_event = true;
         chat_room_flags._toggle_chat_room_ip_input_popup = true;
+    }
+
+    ImGui::SameLine();
+    if(ImGui::Button("Test Local", ImVec2(300.0f, 125.0f))) {
+        view_flags._toggle_introduction_view = false;
     }
 
     ImGui::End();
