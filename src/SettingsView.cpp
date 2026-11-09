@@ -2,6 +2,9 @@
 #include "Gui.hpp"
 #include "SettingsView.hpp"
 
+#include <array>            // std::array
+#include <cstring>          // std::memcpy
+
 void Settings::SettingsMainView() {
     if(!view_flags._toggle_settings_main_view) {
         return;
@@ -60,6 +63,11 @@ void Settings::SettingsView() {
             Connection::sendMessage(settings_flags._hide_chat_room_name ? settings_buffer_flags._flag_hide_chat_room_name_1
                 : settings_buffer_flags._flag_hide_chat_room_name_0, sizeof(settings_buffer_flags._flag_hide_chat_room_name_1));
         }
+
+        if(ImGui::Button("Clear chat")) {
+            Options::clearChat();
+            Connection::sendMessage(settings_buffer_flags._clear_chat, sizeof(settings_buffer_flags._clear_chat));
+        }
     }
 
     ImGui::EndChild();
@@ -91,4 +99,10 @@ void Options::showNumberOfActiveWindows() {
 void Options::showChatRoomName() {
     // Either show chatroom name or censored chatroom name
     ImGui::Text("Chatroom name: %s", settings_flags._hide_chat_room_name ? text_box_data.censoredChatRoomName : text_box_data.chatRoomName);
+}
+
+void Options::clearChat() {
+    text_box_data.outputMsgsVec.clear();
+    text_box_data.inputMsgsVec.clear();
+    text_box_data.outputBuffer[0] = '\0';
 }

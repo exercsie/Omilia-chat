@@ -24,12 +24,18 @@ void TextBox::TextBoxMainView() {
     ImGui::SetCursorPosY(MainMeasurements::text_box_input_pos_y_());
     if(ImGui::InputTextWithHint("##", "Type here to chat with friends!", text_box_data.buffer, sizeof(text_box_data.buffer), ImGuiInputTextFlags_EnterReturnsTrue)) {
         if(text_box_data.buffer[0] != '\0') {
-            text_box_data.inputMsgsVec.emplace_back(text_box_data.buffer);
-            sendMessage();
+            if(std::strcmp(text_box_data.buffer, "/clear") == 0) {
+                sendMessage();
+                Options::clearChat();
+            } else {
+                text_box_data.inputMsgsVec.emplace_back(text_box_data.buffer);
+                sendMessage();
+            }
+
             std::println("You sent {}", text_box_data.buffer);
             text_box_data.buffer[0] = '\0';
         }
-
+        
         ImGui::SetKeyboardFocusHere(-1); // Ensure user's cursor is on the input box after entering a value.
     }
     
@@ -40,7 +46,6 @@ void TextBox::textBox() {
     ImGui::BeginChild("Actual textbox", ImVec2(MainMeasurements::text_box_width_(), MainMeasurements::text_box_height_()), true);
     
     receiveMessage();
-    Connection::remoteSettingsApplier();
 
     // Display sent messages
     for(const auto& inputMessages : text_box_data.inputMsgsVec) {
@@ -92,7 +97,16 @@ void TextBox::receiveMessage() {
     std::memcpy(text_box_data.outputBuffer, msg.data(), 255);
     text_box_data.outputBuffer[255] = '\0';
 
-    text_box_data.outputMsgsVec.emplace_back(text_box_data.outputBuffer);
+    std::string receivedMsg = text_box_data.outputBuffer;
 
-    std::println("You received {}", text_box_data.outputBuffer);
+    if(receivedMsg.empty()) {
+        return;
+    }
+    
+    std::println("You received {}", receivedMsg);
+    if(Connection::remoteSettingsApplier(receivedMsg)) {
+        return;
+    }
+
+    text_box_data.outputMsgsVec.emplace_back(text_box_data.outputBuffer);
 }

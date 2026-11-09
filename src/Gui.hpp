@@ -11,11 +11,13 @@ struct SettingsFlags {
     bool _show_number_of_active_windows{ false };
     bool _show_profanity{ true };
     bool _hide_chat_room_name{ false };
+    bool _clear_chat{ false };
 };
 
 struct SettingsBufferFlags {
     char _flag_hide_chat_room_name_1[25]{ "/flags:chatRoomNameHide1" };
     char _flag_hide_chat_room_name_0[25]{ "/flags:chatRoomNameHide0" };
+    char _clear_chat[7]{ "/clear" };
 };
 
 struct ViewFlags {

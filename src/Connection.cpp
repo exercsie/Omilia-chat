@@ -1,10 +1,11 @@
 #include "Gui.hpp"
 #include "Client/ClientStartUp.hpp"
 #include "Connection.hpp"
+#include "SettingsView.hpp"
 #include "Server/ServerStartUp.hpp"
 
 #include <array>            // std::array
-#include <cstring>          // std::strcmp
+#include <string_view>      // std::string_view
 #include <poll.h>           // poll
 
 void Connection::startConnectionServer() {
@@ -40,16 +41,23 @@ std::array<char, 256> Connection::recvMessage() {
     return buffer;
 }
 
-void Connection::remoteSettingsApplier() {
-    if(std::strcmp(text_box_data.outputBuffer, "/flags:chatRoomNameHide1") == 0) {
+bool Connection::remoteSettingsApplier(std::string_view msg) {
+    if(msg == "/flags:chatRoomNameHide1") {
         settings_flags._hide_chat_room_name = true;
-        text_box_data.outputBuffer[0] = '\0';
+        return true;
     }
 
-    if(std::strcmp(text_box_data.outputBuffer, "/flags:chatRoomNameHide0") == 0) {
+    if(msg == "/flags:chatRoomNameHide0") {
         settings_flags._hide_chat_room_name = false;
-        text_box_data.outputBuffer[0] = '\0';
+        return true;
     }
+
+    if(msg == "/clear") {
+        Options::clearChat();
+        return true;
+    }
+
+    return false;
 }
 
 bool Connection::hasIncomingMessage() {
