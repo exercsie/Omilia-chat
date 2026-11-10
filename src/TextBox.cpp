@@ -3,10 +3,12 @@
 #include "SettingsView.hpp"
 #include "TextBox.hpp"
 
+#include "../Dependencies/imgui/misc/cpp/imgui_stdlib.h"
+
 #include <array>            // std::array
-#include <cstring>          // std::memcpy
 #include <cstddef>          // std::size_t
 #include <print>            // std::println
+#include <string>           // std::string
 #include <vector>           // std::vector
 
 void TextBox::TextBoxMainView() {
@@ -22,18 +24,16 @@ void TextBox::TextBoxMainView() {
     textBox();
     
     ImGui::SetCursorPosY(MainMeasurements::text_box_input_pos_y_());
-    if(ImGui::InputTextWithHint("##", "Type here to chat with friends!", text_box_data.buffer, sizeof(text_box_data.buffer), ImGuiInputTextFlags_EnterReturnsTrue)) {
-        if(text_box_data.buffer[0] != '\0') {
-            if(std::strcmp(text_box_data.buffer, "/clear") == 0) {
-                sendMessage();
-                Options::clearChat();
-            } else {
-                text_box_data.inputMsgsVec.emplace_back(text_box_data.buffer);
-                sendMessage();
+    if(ImGui::InputTextWithHint("##", "Type here to chat with friends!", &text_box_data.inputMessage, ImGuiInputTextFlags_EnterReturnsTrue)) {
+        if(!text_box_data.inputMessage.empty()) {
+            sendMessage();
+
+            if(!Connection::remoteSettingsApplier(text_box_data.inputMessage)) {
+                text_box_data.sentMsgsVec.emplace_back(text_box_data.inputMessage);
             }
 
-            std::println("You sent {}", text_box_data.buffer);
-            text_box_data.buffer[0] = '\0';
+            std::println("You sent {}", text_box_data.inputMessage);
+            text_box_data.inputMessage.clear();
         }
         
         ImGui::SetKeyboardFocusHere(-1); // Ensure user's cursor is on the input box after entering a value.
@@ -48,12 +48,12 @@ void TextBox::textBox() {
     receiveMessage();
 
     // Display sent messages
-    for(const auto& inputMessages : text_box_data.inputMsgsVec) {
+    for(const auto& inputMessages : text_box_data.sentMsgsVec) {
         ImGui::TextUnformatted(inputMessages.c_str());
     }
 
     // display received message
-    for(const auto& receivedMessages : text_box_data.outputMsgsVec) {
+    for(const auto& receivedMessages : text_box_data.recvdMsgsVec) {
         ImGui::TextUnformatted(receivedMessages.c_str());
     }
 
@@ -63,7 +63,7 @@ void TextBox::textBox() {
 void TextBox::sendChatRoomName() {
     if(chat_room_flags._send_chat_room_name) {
         if(chat_room_flags._is_server) {
-            Connection::sendMessage(text_box_data.chatRoomName, sizeof(text_box_data.chatRoomName));
+            Connection::sendMessage(text_box_data.chatRoomName.data(), text_box_data.chatRoomName.length());
         }
         
         chat_room_flags._send_chat_room_name = false;
@@ -73,9 +73,8 @@ void TextBox::sendChatRoomName() {
 void TextBox::receiveChatRoomName() {
     if(chat_room_flags._receive_chat_room_name) {
         if(chat_room_flags._is_client) {
-            std::array<char, 256> msg = Connection::recvMessage();
-            std::memcpy(text_box_data.chatRoomName, msg.data(), 15);
-            text_box_data.chatRoomName[15] = '\0';
+            std::array<char, MainTextDataConstants::BUFFERSIZE> msg = Connection::recvMessage();
+            text_box_data.chatRoomName = msg.data();
         }
 
         chat_room_flags._receive_chat_room_name = false;
@@ -83,9 +82,7 @@ void TextBox::receiveChatRoomName() {
 }
 
 void TextBox::sendMessage() {
-    std::array<char, 256> msg{};
-    std::memcpy(msg.data(), text_box_data.buffer, std::strlen(text_box_data.buffer));
-    Connection::sendMessage(msg.data(), msg.size());
+    Connection::sendMessage(text_box_data.inputMessage.data(), text_box_data.inputMessage.length());
 }
 
 void TextBox::receiveMessage() {
@@ -93,20 +90,17 @@ void TextBox::receiveMessage() {
         return;
     }
 
-    std::array<char, 256> msg = Connection::recvMessage();
-    std::memcpy(text_box_data.outputBuffer, msg.data(), 255);
-    text_box_data.outputBuffer[255] = '\0';
+    std::array<char, MainTextDataConstants::BUFFERSIZE> msg = Connection::recvMessage();
+    text_box_data.buffer = msg.data();
 
-    std::string receivedMsg = text_box_data.outputBuffer;
-
-    if(receivedMsg.empty()) {
+    if(text_box_data.buffer.empty()) {
         return;
     }
     
-    std::println("You received {}", receivedMsg);
-    if(Connection::remoteSettingsApplier(receivedMsg)) {
+    std::println("You received {}", text_box_data.buffer);
+    if(Connection::remoteSettingsApplier(text_box_data.buffer)) {
         return;
     }
 
-    text_box_data.outputMsgsVec.emplace_back(text_box_data.outputBuffer);
+    text_box_data.recvdMsgsVec.emplace_back(text_box_data.buffer);
 }

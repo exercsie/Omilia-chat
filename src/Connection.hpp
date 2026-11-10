@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Gui.hpp"
+
 #include <array>            // std::array
 #include <string_view>      // std::string_view
 
@@ -8,7 +10,7 @@ namespace Connection {
     void startConnectionServer();
     void startConnectionClient();
     void sendMessage(char* msg, int size);
-    std::array<char, 256> recvMessage();
+    std::array<char, MainTextDataConstants::BUFFERSIZE> recvMessage();
     bool remoteSettingsApplier(std::string_view msg);
     bool hasIncomingMessage();
 }

@@ -2,9 +2,6 @@
 #include "Gui.hpp"
 #include "SettingsView.hpp"
 
-#include <array>            // std::array
-#include <cstring>          // std::memcpy
-
 void Settings::SettingsMainView() {
     if(!view_flags._toggle_settings_main_view) {
         return;
@@ -98,11 +95,10 @@ void Options::showNumberOfActiveWindows() {
 
 void Options::showChatRoomName() {
     // Either show chatroom name or censored chatroom name
-    ImGui::Text("Chatroom name: %s", settings_flags._hide_chat_room_name ? text_box_data.censoredChatRoomName : text_box_data.chatRoomName);
+    ImGui::Text("Chatroom name: %s", settings_flags._hide_chat_room_name ? MainTextDataConstants::censoredChatRoomName.data() : text_box_data.chatRoomName.data());
 }
 
 void Options::clearChat() {
-    text_box_data.outputMsgsVec.clear();
-    text_box_data.inputMsgsVec.clear();
-    text_box_data.outputBuffer[0] = '\0';
+    text_box_data.recvdMsgsVec.clear();
+    text_box_data.sentMsgsVec.clear();
 }

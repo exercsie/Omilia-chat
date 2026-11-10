@@ -30,8 +30,8 @@ void Connection::sendMessage(char* msg, int size) {
     send(fd, msg, size, 0);
 }
 
-std::array<char, 256> Connection::recvMessage() {
-    std::array<char, 256> buffer{};
+std::array<char, MainTextDataConstants::BUFFERSIZE> Connection::recvMessage() {
+    std::array<char, MainTextDataConstants::BUFFERSIZE> buffer{};
 
     const int bytesRecevied = recv(fd, buffer.data(), buffer.size(), 0);
     if(bytesRecevied <= 0) {

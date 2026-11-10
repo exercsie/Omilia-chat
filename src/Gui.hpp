@@ -2,6 +2,7 @@
 
 #include "../Dependencies/imgui/imgui.h"
 
+#include <cstdint>          // std::uint32_t
 #include <string>           // std::string
 #include <vector>           // std::vector
 
@@ -35,6 +36,7 @@ struct ChatRoomFlags {
     bool _toggle_start_connection_client{ false };
     bool _receive_chat_room_name{ false };
     bool _send_chat_room_name{ false };
+    bool _check_for_flags{ false };
 
     // boolean values to specify who starts as server vs client
     bool _is_create_chat_room_event{ false };
@@ -45,16 +47,19 @@ struct ChatRoomFlags {
 };
 
 struct MainTextData {
-    std::vector<std::string> inputMsgsVec;
-    std::vector<std::string> outputMsgsVec;
-    char buffer[256];
-    char outputBuffer[256];
-    char inputBuffer[256];
+    std::vector<std::string> sentMsgsVec;
+    std::vector<std::string> recvdMsgsVec;
+    std::string buffer{};
+    std::string inputMessage{};
     std::string ip;
-    char censoredChatRoomName[7]{ "******" };
-    char chatRoomName[16];
+    std::string chatRoomName{};
     int port{};
 };
+
+namespace MainTextDataConstants {
+    constexpr static std::string censoredChatRoomName{ "******" };
+    constexpr static std::uint32_t BUFFERSIZE{ 256 };
+}
 
 inline SettingsFlags settings_flags;
 inline SettingsBufferFlags settings_buffer_flags;

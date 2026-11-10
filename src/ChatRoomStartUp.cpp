@@ -2,7 +2,6 @@
 #include "Gui.hpp"
 #include "../Dependencies/imgui/misc/cpp/imgui_stdlib.h"
 
-#include <cstring>          // std::memcpy
 #include <print>            // std::println
 
 void ChatRoomStartUp::IntroductionView() {
@@ -14,7 +13,7 @@ void ChatRoomStartUp::IntroductionView() {
     ImGui::SetCursorPos(ImVec2(MainMeasurements::displaySize().x - 300.0f, MainMeasurements::menu_bar_height_));
     ImGui::Text("PORT %d", text_box_data.port);
     ImGui::SameLine();
-    ImGui::Text("Chatroom name: %s", text_box_data.chatRoomName);
+    ImGui::Text("Chatroom name: %s", text_box_data.chatRoomName.data());
 
     ImGui::SetCursorPos(ImVec2(MainMeasurements::introduction_buttons_pos_x_(), MainMeasurements::introduction_buttons_pos_y_()));
     if(ImGui::Button("Start chatroom", ImVec2(300.0f, 125.0f))) {
@@ -44,14 +43,13 @@ bool ChatRoomStartUp::enterChatRoomName() {
 
     bool close = true;
     if(ImGui::BeginPopupModal("Chatroom name", &close)) {
-        if(ImGui::InputTextWithHint("##", "Enter chatroom name", text_box_data.buffer, 
-            sizeof(text_box_data.buffer), ImGuiInputTextFlags_EnterReturnsTrue)) {
-                std::memcpy(text_box_data.chatRoomName, text_box_data.buffer, 15);
-                text_box_data.buffer[0] = '\0';
-                std::println("Chatroom name {}", text_box_data.chatRoomName);
-                chat_room_flags._toggle_chat_room_port_number_input_popup = true;
-                ImGui::CloseCurrentPopup();
-            }
+        if(ImGui::InputTextWithHint("##", "Enter chatroom name", &text_box_data.buffer, ImGuiInputTextFlags_EnterReturnsTrue)) {
+            text_box_data.chatRoomName = text_box_data.buffer;
+            text_box_data.buffer.clear();
+            std::println("Chatroom name {}", text_box_data.chatRoomName);
+            chat_room_flags._toggle_chat_room_port_number_input_popup = true;
+            ImGui::CloseCurrentPopup();
+        }
             
         ImGui::EndPopup();
     }
