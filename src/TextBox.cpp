@@ -2,7 +2,6 @@
 #include "Gui.hpp"
 #include "SettingsView.hpp"
 #include "TextBox.hpp"
-
 #include "../Dependencies/imgui/misc/cpp/imgui_stdlib.h"
 
 #include <array>            // std::array
@@ -30,6 +29,7 @@ void TextBox::TextBoxMainView() {
 
             if(!Connection::remoteSettingsApplier(text_box_data.inputMessage)) {
                 text_box_data.sentMsgsVec.emplace_back(text_box_data.inputMessage);
+                text_box_data.messagesVec.emplace_back(text_box_data.inputMessage);
             }
 
             std::println("You sent {}", text_box_data.inputMessage);
@@ -47,15 +47,20 @@ void TextBox::textBox() {
     
     receiveMessage();
 
+    // Display client and server messages together
+    for(const auto& messages : text_box_data.messagesVec) {
+        ImGui::TextUnformatted(messages.c_str());
+    }
+
     // Display sent messages
-    for(const auto& inputMessages : text_box_data.sentMsgsVec) {
+    /*for(const auto& inputMessages : text_box_data.sentMsgsVec) {
         ImGui::TextUnformatted(inputMessages.c_str());
     }
 
     // display received message
     for(const auto& receivedMessages : text_box_data.recvdMsgsVec) {
         ImGui::TextUnformatted(receivedMessages.c_str());
-    }
+    }*/
 
     ImGui::EndChild();
 }
@@ -101,6 +106,6 @@ void TextBox::receiveMessage() {
     if(Connection::remoteSettingsApplier(text_box_data.buffer)) {
         return;
     }
-
+    text_box_data.messagesVec.emplace_back(text_box_data.buffer);
     text_box_data.recvdMsgsVec.emplace_back(text_box_data.buffer);
 }
