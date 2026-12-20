@@ -10,5 +10,6 @@ CMakeCache.txt
 compile_commands.json
 
 .cache/
+.vscode/
 
 imgui.ini

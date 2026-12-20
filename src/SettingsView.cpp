@@ -44,17 +44,12 @@ void Settings::SettingsSideBar() {
 
 void Settings::SettingsView() {
     ImGui::BeginChild("Settings View", ImVec2(SubMeasurements::settings_view_width_(), SubMeasurements::settings_view_height_()));
-    if(settings_flags._show_test_text) {
-        ImGui::Text("LOL");
-    }
-
     if(view_flags._toggle_settings_statistics_view) {
         ImGui::Checkbox("Show FPS", &settings_flags._show_fps);
         ImGui::Checkbox("Show num of active windows", &settings_flags._show_number_of_active_windows);
     }
 
     if(view_flags._toggle_settings_miscellaneous_view) {
-        ImGui::Checkbox("Show text", &settings_flags._show_test_text);
         ImGui::Checkbox("Show profanity", &settings_flags._show_profanity);
         if(ImGui::Checkbox("Hide chatroom name", &settings_flags._hide_chat_room_name)) {
             Connection::sendMessage(settings_flags._hide_chat_room_name ? settings_buffer_flags._flag_hide_chat_room_name_1

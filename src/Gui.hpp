@@ -8,7 +8,6 @@
 
 struct SettingsFlags {
     bool _show_fps{ true };
-    bool _show_test_text{ false };
     bool _show_number_of_active_windows{ false };
     bool _show_profanity{ true };
     bool _hide_chat_room_name{ false };
