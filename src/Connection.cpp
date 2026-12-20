@@ -1,7 +1,6 @@
 #include "Gui.hpp"
 #include "Client/ClientStartUp.hpp"
 #include "Connection.hpp"
-#include "SettingsView.hpp"
 #include "Server/ServerStartUp.hpp"
 
 #include <array>            // std::array
@@ -53,7 +52,7 @@ bool Connection::remoteSettingsApplier(std::string_view msg) {
     }
 
     if(msg == "/clear") {
-        Options::clearChat();
+        settings_flags._clear_chat = true;
         return true;
     }
 

@@ -57,7 +57,7 @@ void Settings::SettingsView() {
         }
 
         if(ImGui::Button("Clear chat")) {
-            Options::clearChat();
+            settings_flags._clear_chat = true;
             Connection::sendMessage(settings_buffer_flags._clear_chat, sizeof(settings_buffer_flags._clear_chat));
         }
     }
@@ -94,6 +94,12 @@ void Options::showChatRoomName() {
 }
 
 void Options::clearChat() {
-    text_box_data.recvdMsgsVec.clear();
+    if(!settings_flags._clear_chat) {
+        return;
+    }
+
     text_box_data.sentMsgsVec.clear();
+    text_box_data.recvdMsgsVec.clear();
+    text_box_data.messagesVec.clear();
+    settings_flags._clear_chat = false;
 }
