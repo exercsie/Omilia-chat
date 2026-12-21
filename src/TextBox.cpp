@@ -20,6 +20,11 @@ void TextBox::TextBoxMainView() {
     sendUsername();
     receiveUsername();
     Options::showChatRoomName();
+    if(settings_flags._show_num_of_users_connected) { // If num of users shown is disabled, do not call SameLine()
+        ImGui::SameLine();
+    }
+
+    Options::showNumOfUsersConnected();
     sendChatRoomName();
     receiveChatRoomName();
     std::size_t inputMsgCounter{};
@@ -145,6 +150,6 @@ void TextBox::receiveMessage() {
     if(Connection::remoteSettingsApplier(text_box_data.buffer)) {
         return;
     }
-    
+
     text_box_data.messagesVec.emplace_back(std::format("[{}] {}", user_data.otherUserName, text_box_data.buffer)); // add to shared vec
 }

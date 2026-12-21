@@ -10,5 +10,6 @@ namespace Options {
     void showFps();
     void showNumberOfActiveWindows();
     void showChatRoomName();
+    void showNumOfUsersConnected();
     void clearChat();
 }

@@ -56,6 +56,8 @@ void Settings::SettingsView() {
                 : settings_buffer_flags._flag_hide_chat_room_name_0, sizeof(settings_buffer_flags._flag_hide_chat_room_name_1));
         }
 
+        ImGui::Checkbox("Show number of connected users", &settings_flags._show_num_of_users_connected);
+
         if(ImGui::Button("Clear chat")) {
             settings_flags._clear_chat = true;
             Connection::sendMessage(settings_buffer_flags._clear_chat, sizeof(settings_buffer_flags._clear_chat));
@@ -91,6 +93,15 @@ void Options::showNumberOfActiveWindows() {
 void Options::showChatRoomName() {
     // Either show chatroom name or censored chatroom name
     ImGui::Text("Chatroom name: %s", settings_flags._hide_chat_room_name ? MainTextDataConstants::censoredChatRoomName.data() : text_box_data.chatRoomName.data());
+}
+
+void Options::showNumOfUsersConnected() {
+    if(!settings_flags._show_num_of_users_connected) {
+        return;
+    }
+
+    ImGui::SetCursorPosX(SubMeasurements::amount_of_users_connected_());
+    ImGui::Text("Users connected: %d", 2); // hardcode 2 for now
 }
 
 void Options::clearChat() {

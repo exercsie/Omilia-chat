@@ -47,11 +47,6 @@ void ChatRoomStartUp::IntroductionView() {
         }
     }
 
-    ImGui::SameLine();
-    if(ImGui::Button("Test Local", ImVec2(300.0f, 125.0f))) {
-        view_flags._toggle_introduction_view = false;
-    }
-
     ImGui::End();
 }
 

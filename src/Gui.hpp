@@ -12,6 +12,7 @@ struct SettingsFlags {
     bool _show_profanity{ true };
     bool _hide_chat_room_name{ false };
     bool _clear_chat{ false };
+    bool _show_num_of_users_connected{ true };
 };
 
 struct SettingsBufferFlags {
@@ -62,6 +63,7 @@ struct UserData {
     std::string usernameBuffer{};
     std::string localUserName{};
     std::string otherUserName{};
+    //std::uint16_t totalUsersConnected{};
 };
 
 namespace MainTextDataConstants {
@@ -108,6 +110,7 @@ namespace SubMeasurements {
     static const float fps_pos_x_() { return MainMeasurements::displaySize().x - 75.0f; }
     static const float active_windows_pos_x_() { return MainMeasurements::displaySize().x - 175.0f; }
     static const float active_window_pos_x_without_fps_toggled_() { return fps_pos_x_() - 25.0f; }
+    static const float amount_of_users_connected_() { return fps_pos_x_() - 290.0f; }
 
     // Views
     static const float settings_sidebar_pos_x_() { return settings_main_view_pos_x_; }
