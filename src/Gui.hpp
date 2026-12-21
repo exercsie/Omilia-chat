@@ -50,8 +50,6 @@ struct ChatRoomFlags {
 };
 
 struct MainTextData {
-    std::vector<std::string> sentMsgsVec; // sent and recvd vecs kinda useless since messagesVec but could be useful in future
-    std::vector<std::string> recvdMsgsVec; // should separate sent and recvd for applying usernames onto msgs later
     std::vector<std::string> messagesVec; // shared msgs vec
     std::string buffer{};
     std::string inputMessage{};

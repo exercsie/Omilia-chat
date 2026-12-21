@@ -98,8 +98,6 @@ void Options::clearChat() {
         return;
     }
 
-    text_box_data.sentMsgsVec.clear();
-    text_box_data.recvdMsgsVec.clear();
     text_box_data.messagesVec.clear();
     settings_flags._clear_chat = false;
 }

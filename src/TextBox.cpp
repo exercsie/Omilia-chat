@@ -32,7 +32,7 @@ void TextBox::TextBoxMainView() {
 
             // if the input message is not a flag then add to chat
             if(!Connection::remoteSettingsApplier(text_box_data.inputMessage)) {
-                text_box_data.messagesVec.emplace_back(text_box_data.inputMessage); // add input msgs to shared vec
+                text_box_data.messagesVec.emplace_back(std::format("[{}] {}", user_data.localUserName, text_box_data.inputMessage)); // add to shared vec
             }
 
             std::println("You sent {}", text_box_data.inputMessage);
@@ -103,7 +103,6 @@ void TextBox::sendChatRoomName() {
         sleep(1);
         chat_room_flags._send_user_name = true;
     }
-    
 }
 
 void TextBox::receiveChatRoomName() {
@@ -123,7 +122,6 @@ void TextBox::receiveChatRoomName() {
 
 void TextBox::sendMessage() {
     Connection::sendMessage(text_box_data.inputMessage.data(), text_box_data.inputMessage.length());
-    text_box_data.sentMsgsVec.emplace_back(text_box_data.inputMessage); // add input msgs to vec for future separation
 }
 
 void TextBox::receiveMessage() {
@@ -147,6 +145,6 @@ void TextBox::receiveMessage() {
     if(Connection::remoteSettingsApplier(text_box_data.buffer)) {
         return;
     }
-    text_box_data.messagesVec.emplace_back(text_box_data.buffer); // add to shared vec
-    text_box_data.recvdMsgsVec.emplace_back(text_box_data.buffer); // add recvd msgs to vec for future separation
+    
+    text_box_data.messagesVec.emplace_back(std::format("[{}] {}", user_data.otherUserName, text_box_data.buffer)); // add to shared vec
 }
