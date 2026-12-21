@@ -34,6 +34,9 @@ struct ChatRoomFlags {
     bool _toggle_chat_room_ip_input_popup{ false };
     bool _toggle_start_connection_server{ false };
     bool _toggle_start_connection_client{ false };
+    bool _receive_user_name{ false };
+    bool _send_user_name{ false };
+    bool _user_name_exchange_finished{ false };
     bool _receive_chat_room_name{ false };
     bool _send_chat_room_name{ false };
     bool _check_for_flags{ false };

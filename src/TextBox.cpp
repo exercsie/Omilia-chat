@@ -8,6 +8,7 @@
 #include <cstddef>          // std::size_t
 #include <print>            // std::println
 #include <string>           // std::string
+#include <unistd.h>         // sleep()
 #include <vector>           // std::vector
 
 void TextBox::TextBoxMainView() {
@@ -16,6 +17,8 @@ void TextBox::TextBoxMainView() {
     ImGui::Begin("Text Box", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar 
         | ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoTitleBar);
 
+    sendUsername();
+    receiveUsername();
     Options::showChatRoomName();
     sendChatRoomName();
     receiveChatRoomName();
@@ -55,24 +58,66 @@ void TextBox::textBox() {
     ImGui::EndChild();
 }
 
-void TextBox::sendChatRoomName() {
-    if(chat_room_flags._send_chat_room_name) {
-        if(chat_room_flags._is_server) {
-            Connection::sendMessage(text_box_data.chatRoomName.data(), text_box_data.chatRoomName.length());
-        }
-        
-        chat_room_flags._send_chat_room_name = false;
+void TextBox::sendUsername() {
+    if(!chat_room_flags._send_user_name) {
+        return;
+    }
+
+    chat_room_flags._send_user_name = false;
+    Connection::sendMessage(user_data.localUserName.data(), user_data.localUserName.length());
+    std::println("Sent: {}", user_data.localUserName);
+    sleep(1);
+    if(chat_room_flags._is_server) {
+        chat_room_flags._receive_user_name = true;
+    } else if(chat_room_flags._is_client) {
+        chat_room_flags._user_name_exchange_finished = true; // client always sends their username last
     }
 }
 
-void TextBox::receiveChatRoomName() {
-    if(chat_room_flags._receive_chat_room_name) {
-        if(chat_room_flags._is_client) {
-            std::array<char, MainTextDataConstants::BUFFERSIZE> msg = Connection::recvMessage();
-            text_box_data.chatRoomName = msg.data();
-        }
+void TextBox::receiveUsername() {
+    if(!chat_room_flags._receive_user_name) {
+        return;
+    }
 
-        chat_room_flags._receive_chat_room_name = false;
+    chat_room_flags._receive_user_name = false;
+    user_data.otherUserName = Connection::recvMessage().data();
+    std::println("Received {}", user_data.otherUserName);
+    sleep(1);
+
+    if(chat_room_flags._is_client) {
+        chat_room_flags._send_user_name = true;
+    } else if(chat_room_flags._is_server) {
+        chat_room_flags._user_name_exchange_finished = true; // server always receives username last
+    }
+}
+
+void TextBox::sendChatRoomName() {
+    if(!chat_room_flags._send_chat_room_name) {
+        return;
+    }
+
+    chat_room_flags._send_chat_room_name = false;
+
+    if(chat_room_flags._is_server) {
+        Connection::sendMessage(text_box_data.chatRoomName.data(), text_box_data.chatRoomName.length());
+        sleep(1);
+        chat_room_flags._send_user_name = true;
+    }
+    
+}
+
+void TextBox::receiveChatRoomName() {
+    if(!chat_room_flags._receive_chat_room_name) {
+        return;
+    }
+    
+    chat_room_flags._receive_chat_room_name = false;
+    
+    if(chat_room_flags._is_client) {
+        std::array<char, MainTextDataConstants::BUFFERSIZE> msg = Connection::recvMessage();
+        text_box_data.chatRoomName = msg.data();
+        sleep(1);
+        chat_room_flags._receive_user_name = true;
     }
 }
 
@@ -82,6 +127,11 @@ void TextBox::sendMessage() {
 }
 
 void TextBox::receiveMessage() {
+    const bool connected = chat_room_flags._is_server || chat_room_flags._is_client;
+    if(connected && !chat_room_flags._user_name_exchange_finished) {
+        return; // username handshake in progress
+    }
+
     if(!Connection::hasIncomingMessage()) {
         return;
     }

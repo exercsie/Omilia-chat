@@ -14,6 +14,7 @@ void Connection::startConnectionServer() {
     
     static Server server(text_box_data.port);
     chat_room_flags._toggle_start_connection_server = false;
+    chat_room_flags._send_chat_room_name = true;
 }
     
 void Connection::startConnectionClient() {
@@ -23,6 +24,7 @@ void Connection::startConnectionClient() {
 
     static Client client(text_box_data.ip, text_box_data.port);
     chat_room_flags._toggle_start_connection_client = false;
+    chat_room_flags._receive_chat_room_name = true;
 }
 
 void Connection::sendMessage(char* msg, int size) {

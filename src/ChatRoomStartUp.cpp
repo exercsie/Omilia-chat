@@ -121,12 +121,10 @@ bool ChatRoomStartUp::enterPortNumber() {
             ImGui::CloseCurrentPopup();
 
             if(chat_room_flags._is_join_chat_room_event) {
-                chat_room_flags._receive_chat_room_name = true;
                 chat_room_flags._toggle_start_connection_client = true;
                 chat_room_flags._is_client = true;
                 chat_room_flags._is_join_chat_room_event = false;
             } else if(chat_room_flags._is_create_chat_room_event) {
-                chat_room_flags._send_chat_room_name = true;
                 chat_room_flags._toggle_start_connection_server = true;
                 chat_room_flags._is_server = true;
                 chat_room_flags._is_create_chat_room_event = false;
