@@ -53,6 +53,7 @@ int main() {
             ChatRoomStartUp::IntroductionView();
         }
 
+        ChatRoomStartUp::enterUsername();
         ChatRoomStartUp::enterChatRoomName();
         ChatRoomStartUp::enterPortNumber();
         ChatRoomStartUp::enterIP();

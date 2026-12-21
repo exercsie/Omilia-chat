@@ -28,6 +28,7 @@ struct ViewFlags {
 };
 
 struct ChatRoomFlags {
+    bool _toggle_enter_user_name_input_popup{ false };
     bool _toggle_chat_room_name_input_popup{ false };
     bool _toggle_chat_room_port_number_input_popup{ false };
     bool _toggle_chat_room_ip_input_popup{ false };
@@ -56,6 +57,12 @@ struct MainTextData {
     int port{};
 };
 
+struct UserData {
+    std::string usernameBuffer{};
+    std::string localUserName{};
+    std::string otherUserName{};
+};
+
 namespace MainTextDataConstants {
     constexpr static std::string censoredChatRoomName{ "******" };
     constexpr static std::uint32_t BUFFERSIZE{ 256 };
@@ -66,6 +73,7 @@ inline SettingsBufferFlags settings_buffer_flags;
 inline ViewFlags view_flags;
 inline ChatRoomFlags chat_room_flags;
 inline MainTextData text_box_data;
+inline UserData user_data;
 
 namespace MainMeasurements {
     // Constants

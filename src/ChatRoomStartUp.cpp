@@ -17,14 +17,22 @@ void ChatRoomStartUp::IntroductionView() {
 
     ImGui::SetCursorPos(ImVec2(MainMeasurements::introduction_buttons_pos_x_(), MainMeasurements::introduction_buttons_pos_y_()));
     if(ImGui::Button("Start chatroom", ImVec2(300.0f, 125.0f))) {
-        chat_room_flags._is_create_chat_room_event = true;
-        chat_room_flags._toggle_chat_room_name_input_popup = true;
+        if(user_data.localUserName.empty()) {
+            chat_room_flags._toggle_enter_user_name_input_popup = true;
+            chat_room_flags._is_create_chat_room_event = true;
+        } else {
+            chat_room_flags._is_create_chat_room_event = true;
+        }
     }
     
     ImGui::SameLine();
     if(ImGui::Button("Join chatroom", ImVec2(300.0f, 125.0f))) {
-        chat_room_flags._is_join_chat_room_event = true;
-        chat_room_flags._toggle_chat_room_ip_input_popup = true;
+        if(user_data.localUserName.empty()) {
+            chat_room_flags._toggle_enter_user_name_input_popup = true;
+            chat_room_flags._is_join_chat_room_event = true;
+        } else {
+            chat_room_flags._is_join_chat_room_event = true;
+        }
     }
 
     ImGui::SameLine();
@@ -33,6 +41,36 @@ void ChatRoomStartUp::IntroductionView() {
     }
 
     ImGui::End();
+}
+
+bool ChatRoomStartUp::enterUsername() {
+    if(chat_room_flags._toggle_enter_user_name_input_popup) {
+        ImGui::OpenPopup("Username input");
+        chat_room_flags._toggle_enter_user_name_input_popup = false;
+    }
+
+    bool close = true;
+    if(ImGui::BeginPopupModal("Username input", &close)) {
+        if(ImGui::InputTextWithHint("##", "Enter username", &user_data.usernameBuffer, ImGuiInputTextFlags_EnterReturnsTrue)) {
+            user_data.localUserName = user_data.usernameBuffer;
+            user_data.usernameBuffer.clear();
+            std::println("Username: {}", user_data.localUserName);
+            ImGui::CloseCurrentPopup();
+
+            // When you enter your username check if it toggled via a join or create chat room event
+            if(chat_room_flags._is_create_chat_room_event) {
+                chat_room_flags._toggle_chat_room_name_input_popup = true;
+            }
+
+            if(chat_room_flags._is_join_chat_room_event) {
+                chat_room_flags._toggle_chat_room_ip_input_popup = true;
+            }
+        }
+
+        ImGui::EndPopup();
+    }
+
+    return true;
 }
 
 bool ChatRoomStartUp::enterChatRoomName() {
