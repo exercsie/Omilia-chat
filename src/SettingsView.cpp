@@ -47,6 +47,7 @@ void Settings::SettingsView() {
     if(view_flags._toggle_settings_statistics_view) {
         ImGui::Checkbox("Show FPS", &settings_flags._show_fps);
         ImGui::Checkbox("Show num of active windows", &settings_flags._show_number_of_active_windows);
+        ImGui::Checkbox("Show number of connected users", &settings_flags._show_num_of_users_connected);
     }
 
     if(view_flags._toggle_settings_miscellaneous_view) {
@@ -55,8 +56,6 @@ void Settings::SettingsView() {
             Connection::sendMessage(settings_flags._hide_chat_room_name ? settings_buffer_flags._flag_hide_chat_room_name_1
                 : settings_buffer_flags._flag_hide_chat_room_name_0, sizeof(settings_buffer_flags._flag_hide_chat_room_name_1));
         }
-
-        ImGui::Checkbox("Show number of connected users", &settings_flags._show_num_of_users_connected);
 
         if(ImGui::Button("Clear chat")) {
             settings_flags._clear_chat = true;

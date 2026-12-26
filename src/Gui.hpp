@@ -103,8 +103,8 @@ namespace SubMeasurements {
     // Constants
     inline constexpr float settings_main_view_pos_x_{ 400.0f };
     inline constexpr float settings_main_view_pos_y_{ 100.0f };
-    inline constexpr float settings_main_view_width_{ 1500.0f };
-    inline constexpr float settings_main_view_height_{ 1000.0f };
+    inline constexpr float settings_main_view_width_{ 1000.0f };
+    inline constexpr float settings_main_view_height_{ 500.0f };
 
     // Settings
     static const float fps_pos_x_() { return MainMeasurements::displaySize().x - 75.0f; }
