@@ -60,20 +60,28 @@ bool ChatRoomStartUp::enterUsername() {
     ImGui::SetItemDefaultFocus();
     if(ImGui::BeginPopupModal("Username input", &close)) {
         ImGui::SetKeyboardFocusHere(); // Auto focus cursor on next popup
-        if(ImGui::InputTextWithHint("##", "Enter username", &user_data.usernameBuffer, ImGuiInputTextFlags_EnterReturnsTrue)) {
-            user_data.localUserName = user_data.usernameBuffer;
-            user_data.usernameBuffer.clear();
-            std::println("Username: {}", user_data.localUserName);
-            ImGui::CloseCurrentPopup();
+        while(true) {
+            if(ImGui::InputTextWithHint("##", "Enter username", &user_data.usernameBuffer, ImGuiInputTextFlags_EnterReturnsTrue)) {
+                if(user_data.usernameBuffer.empty()) {
+                    continue;
+                }
 
-            // When you enter your username check if it toggled via a join or create chat room event
-            if(chat_room_flags._is_create_chat_room_event) {
-                chat_room_flags._toggle_chat_room_name_input_popup = true;
+                user_data.localUserName = user_data.usernameBuffer;
+                user_data.usernameBuffer.clear();
+                std::println("Username: {}", user_data.localUserName);
+                ImGui::CloseCurrentPopup();
+
+                // When you enter your username check if it toggled via a join or create chat room event
+                if(chat_room_flags._is_create_chat_room_event) {
+                    chat_room_flags._toggle_chat_room_name_input_popup = true;
+                }
+
+                if(chat_room_flags._is_join_chat_room_event) {
+                    chat_room_flags._toggle_chat_room_ip_input_popup = true;
+                }
             }
 
-            if(chat_room_flags._is_join_chat_room_event) {
-                chat_room_flags._toggle_chat_room_ip_input_popup = true;
-            }
+            break;
         }
 
         ImGui::EndPopup();

@@ -4,15 +4,22 @@
 #include "Server/ServerStartUp.hpp"
 
 #include <array>            // std::array
-#include <string_view>      // std::string_view
 #include <poll.h>           // poll
+#include <memory>           // std::unique_ptr, std::make_unique
+#include <string_view>      // std::string_view
+
+namespace ptrs {
+    std::unique_ptr<Server> server;
+    std::unique_ptr<Client> client;
+}
 
 void Connection::startConnectionServer() {
     if(!chat_room_flags._toggle_start_connection_server) {
         return;
     }
     
-    static Server server(text_box_data.port);
+    closeConnection();
+    ptrs::server = std::make_unique<Server>(text_box_data.port);
     chat_room_flags._toggle_start_connection_server = false;
     chat_room_flags._send_chat_room_name = true;
 }
@@ -22,7 +29,8 @@ void Connection::startConnectionClient() {
         return;
     }
 
-    static Client client(text_box_data.ip, text_box_data.port);
+    closeConnection();
+    ptrs::client = std::make_unique<Client>(text_box_data.ip, text_box_data.port);
     chat_room_flags._toggle_start_connection_client = false;
     chat_room_flags._receive_chat_room_name = true;
 }
@@ -69,4 +77,10 @@ bool Connection::hasIncomingMessage() {
     int result = poll(&pfd, 1, 0);
     
     return result > 0;
+}
+
+void Connection::closeConnection() {
+    ptrs::client.reset();
+    ptrs::server.reset();
+    fd = -1;
 }

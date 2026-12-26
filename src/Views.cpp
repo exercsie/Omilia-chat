@@ -1,6 +1,7 @@
 #include "Gui.hpp"
 #include "SettingsView.hpp"
 #include "Views.hpp"
+#include "Connection.hpp"
 
 void Views::MenuBarView() {
     if(ImGui::BeginMainMenuBar()) {
@@ -23,6 +24,11 @@ void Views::SideBarView() {
     ImGui::SetNextWindowSize(ImVec2(MainMeasurements::side_bar_width_(), MainMeasurements::side_bar_height_()));
     ImGui::Begin("Side bar", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar 
         | ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoTitleBar);
+
+    if(ImGui::Button("Find a new chat")) {
+        Connection::closeConnection();
+        view_flags._toggle_introduction_view = true;
+    }
 
     ImGui::End();
 }

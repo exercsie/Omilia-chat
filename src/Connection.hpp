@@ -13,4 +13,5 @@ namespace Connection {
     std::array<char, MainTextDataConstants::BUFFERSIZE> recvMessage();
     bool remoteSettingsApplier(std::string_view msg);
     bool hasIncomingMessage();
+    void closeConnection();
 }
