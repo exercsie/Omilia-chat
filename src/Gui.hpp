@@ -16,9 +16,9 @@ struct SettingsFlags {
 };
 
 struct SettingsBufferFlags {
-    char _flag_hide_chat_room_name_1[25]{ "/flags:chatRoomNameHide1" };
-    char _flag_hide_chat_room_name_0[25]{ "/flags:chatRoomNameHide0" };
-    char _clear_chat[7]{ "/clear" };
+    char _flag_hide_chat_room_name_1[25]{ "/flag:chatRoomNameHide1" };
+    char _flag_hide_chat_room_name_0[25]{ "/flag:chatRoomNameHide0" };
+    char _clear_chat[17]{ "/flag:clearChat" };
 };
 
 struct ViewFlags {

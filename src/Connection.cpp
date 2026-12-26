@@ -43,17 +43,17 @@ std::array<char, MainTextDataConstants::BUFFERSIZE> Connection::recvMessage() {
 }
 
 bool Connection::remoteSettingsApplier(std::string_view msg) {
-    if(msg == "/flags:chatRoomNameHide1") {
+    if(msg == "/flag:chatRoomNameHide1") {
         settings_flags._hide_chat_room_name = true;
         return true;
     }
 
-    if(msg == "/flags:chatRoomNameHide0") {
+    if(msg == "/flag:chatRoomNameHide0") {
         settings_flags._hide_chat_room_name = false;
         return true;
     }
 
-    if(msg == "/clear") {
+    if(msg == "/flag:clearChat") {
         settings_flags._clear_chat = true;
         return true;
     }
