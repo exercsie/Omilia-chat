@@ -65,11 +65,15 @@ void TextBox::sendUsername() {
     if(!chat_room_flags._send_user_name) {
         return;
     }
+    
+    // if it is the server and the other username is not empty we can assume that we already have done a username handshake
+    if(chat_room_flags._is_server && !user_data.otherUserName.empty()) {
+        return;
+    }
 
     chat_room_flags._send_user_name = false;
     Connection::sendMessage(user_data.localUserName.data(), user_data.localUserName.length());
     std::println("Sent: {}", user_data.localUserName);
-    //sleep(1);
     if(chat_room_flags._is_server) {
         chat_room_flags._receive_user_name = true;
     } else if(chat_room_flags._is_client) {
@@ -78,14 +82,13 @@ void TextBox::sendUsername() {
 }
 
 void TextBox::receiveUsername() {
-    if(!chat_room_flags._receive_user_name) {
+    if(!chat_room_flags._receive_user_name || !user_data.otherUserName.empty()) {
         return;
     }
 
     chat_room_flags._receive_user_name = false;
     user_data.otherUserName = Connection::recvMessage().data();
     std::println("Received {}", user_data.otherUserName);
-    //sleep(1);
 
     if(chat_room_flags._is_client) {
         chat_room_flags._send_user_name = true;
@@ -103,7 +106,6 @@ void TextBox::sendChatRoomName() {
 
     if(chat_room_flags._is_server) {
         Connection::sendMessage(text_box_data.chatRoomName.data(), text_box_data.chatRoomName.length());
-        //sleep(1);
         chat_room_flags._send_user_name = true;
     }
 }
@@ -118,7 +120,6 @@ void TextBox::receiveChatRoomName() {
     if(chat_room_flags._is_client) {
         std::array<char, MainTextDataConstants::BUFFERSIZE> msg = Connection::recvMessage();
         text_box_data.chatRoomName = msg.data();
-        //sleep(1);
         chat_room_flags._receive_user_name = true;
     }
 }
