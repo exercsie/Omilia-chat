@@ -33,8 +33,10 @@ void TextBox::TextBoxMainView() {
         if(!text_box_data.inputMessage.empty()) {
             sendMessage();
 
-            // if the input message is not a flag then add to chat
-            if(!Connection::remoteSettingsApplier(text_box_data.inputMessage)) {
+            // if you type /flag:changeUsername "name" it will auto set your username without adding it to the msgs
+            if(text_box_data.inputMessage.starts_with(settings_buffer_flags._change_username)) {
+                user_data.localUserName = text_box_data.inputMessage.substr(sizeof(settings_buffer_flags._change_username));
+            } else if(!Connection::remoteSettingsApplier(text_box_data.inputMessage)) { // if the input message is not a flag then add to chat
                 text_box_data.messagesVec.emplace_back(std::format("[{}] {}", user_data.localUserName, text_box_data.inputMessage)); // add to shared vec
             }
 

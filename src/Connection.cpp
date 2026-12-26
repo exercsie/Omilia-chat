@@ -66,6 +66,11 @@ bool Connection::remoteSettingsApplier(std::string_view msg) {
         return true;
     }
 
+    if(msg.starts_with(settings_buffer_flags._change_username)) {
+        user_data.otherUserName = msg.substr(sizeof(settings_buffer_flags._change_username));
+        return true;
+    }
+
     return false;
 }
 

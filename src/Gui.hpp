@@ -19,6 +19,7 @@ struct SettingsBufferFlags {
     char _flag_hide_chat_room_name_1[25]{ "/flag:chatRoomNameHide1" };
     char _flag_hide_chat_room_name_0[25]{ "/flag:chatRoomNameHide0" };
     char _clear_chat[17]{ "/flag:clearChat" };
+    char _change_username[21] { "/flag:changeUsername" };
 };
 
 struct ViewFlags {
