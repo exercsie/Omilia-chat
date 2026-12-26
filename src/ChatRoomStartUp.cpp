@@ -57,7 +57,9 @@ bool ChatRoomStartUp::enterUsername() {
     }
 
     bool close = true;
+    ImGui::SetItemDefaultFocus();
     if(ImGui::BeginPopupModal("Username input", &close)) {
+        ImGui::SetKeyboardFocusHere(); // Auto focus cursor on next popup
         if(ImGui::InputTextWithHint("##", "Enter username", &user_data.usernameBuffer, ImGuiInputTextFlags_EnterReturnsTrue)) {
             user_data.localUserName = user_data.usernameBuffer;
             user_data.usernameBuffer.clear();
@@ -88,6 +90,7 @@ bool ChatRoomStartUp::enterChatRoomName() {
 
     bool close = true;
     if(ImGui::BeginPopupModal("Chatroom name", &close)) {
+        ImGui::SetKeyboardFocusHere();
         if(ImGui::InputTextWithHint("##", "Enter chatroom name", &text_box_data.buffer, ImGuiInputTextFlags_EnterReturnsTrue)) {
             text_box_data.chatRoomName = text_box_data.buffer;
             text_box_data.buffer.clear();
@@ -110,6 +113,7 @@ bool ChatRoomStartUp::enterPortNumber() {
 
     bool close = true;
     if(ImGui::BeginPopupModal("Chatroom port", &close)) {
+        ImGui::SetKeyboardFocusHere();
         if(ImGui::InputInt("##", &text_box_data.port, 1, 100, ImGuiInputTextFlags_EnterReturnsTrue)) {
             view_flags._toggle_introduction_view = false;
             std::println("PORT: {}", text_box_data.port);
@@ -140,6 +144,7 @@ bool ChatRoomStartUp::enterIP() {
 
     bool close = true;
     if(ImGui::BeginPopupModal("Chatroom IP", &close)) {
+        ImGui::SetKeyboardFocusHere();
         if(ImGui::InputTextWithHint("##", "Enter IP", &text_box_data.ip, ImGuiInputTextFlags_EnterReturnsTrue)) {
             std::println("{}", text_box_data.ip);
             chat_room_flags._toggle_chat_room_port_number_input_popup = true;    

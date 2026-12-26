@@ -5,7 +5,6 @@
 #include "../Dependencies/imgui/misc/cpp/imgui_stdlib.h"
 
 #include <array>            // std::array
-#include <cstddef>          // std::size_t
 #include <print>            // std::println
 #include <string>           // std::string
 #include <unistd.h>         // sleep()
@@ -27,7 +26,6 @@ void TextBox::TextBoxMainView() {
     Options::showNumOfUsersConnected();
     sendChatRoomName();
     receiveChatRoomName();
-    std::size_t inputMsgCounter{};
     textBox();
     
     ImGui::SetCursorPosY(MainMeasurements::text_box_input_pos_y_());
