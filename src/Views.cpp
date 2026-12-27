@@ -26,6 +26,8 @@ void Views::SideBarView() {
         | ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoTitleBar);
 
     if(ImGui::Button("Find a new chat")) {
+        text_box_data.chatRoomName.clear();
+        text_box_data.port = 0;
         Connection::sendMessage(settings_buffer_flags._find_new_session_flag, sizeof(settings_buffer_flags._find_new_session_flag)); // tell other user to go to main menu
         settings_flags._clear_chat = true;
         Connection::closeConnection();
