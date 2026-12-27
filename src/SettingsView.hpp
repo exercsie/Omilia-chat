@@ -12,4 +12,5 @@ namespace Options {
     void showChatRoomName();
     void showNumOfUsersConnected();
     void clearChat();
+    void findNewSession();
 }

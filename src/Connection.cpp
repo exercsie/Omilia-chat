@@ -51,23 +51,28 @@ std::array<char, MainTextDataConstants::BUFFERSIZE> Connection::recvMessage() {
 }
 
 bool Connection::remoteSettingsApplier(std::string_view msg) {
-    if(msg == "/flag:chatRoomNameHide1") {
+    if(msg == settings_buffer_flags._flag_hide_chat_room_name_1) {
         settings_flags._hide_chat_room_name = true;
         return true;
     }
 
-    if(msg == "/flag:chatRoomNameHide0") {
+    if(msg == settings_buffer_flags._flag_hide_chat_room_name_0) {
         settings_flags._hide_chat_room_name = false;
         return true;
     }
 
-    if(msg == "/flag:clearChat") {
+    if(msg == settings_buffer_flags._clear_chat) {
         settings_flags._clear_chat = true;
         return true;
     }
 
     if(msg.starts_with(settings_buffer_flags._change_username)) {
         user_data.otherUserName = msg.substr(sizeof(settings_buffer_flags._change_username));
+        return true;
+    }
+
+    if(msg == settings_buffer_flags._find_new_session_flag) {
+        settings_flags._find_new_session = true;
         return true;
     }
 

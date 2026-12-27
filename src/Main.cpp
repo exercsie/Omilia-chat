@@ -64,6 +64,7 @@ int main() {
         Views::SideBarView();
         Settings::SettingsMainView();
         Options::clearChat();
+        Options::findNewSession();
 
         ImGui::Render();
         glClear(GL_COLOR_BUFFER_BIT);

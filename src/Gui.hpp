@@ -13,13 +13,15 @@ struct SettingsFlags {
     bool _hide_chat_room_name{ false };
     bool _clear_chat{ false };
     bool _show_num_of_users_connected{ true };
+    bool _find_new_session{ false };
 };
 
 struct SettingsBufferFlags {
     char _flag_hide_chat_room_name_1[25]{ "/flag:chatRoomNameHide1" };
     char _flag_hide_chat_room_name_0[25]{ "/flag:chatRoomNameHide0" };
     char _clear_chat[17]{ "/flag:clearChat" };
-    char _change_username[21] { "/flag:changeUsername" };
+    char _change_username[21]{ "/flag:changeUsername" };
+    char _find_new_session_flag[21]{ "/flag:findNewSession" };
 };
 
 struct ViewFlags {

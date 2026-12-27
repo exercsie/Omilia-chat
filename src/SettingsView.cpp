@@ -108,6 +108,17 @@ void Options::clearChat() {
         return;
     }
 
+    text_box_data.inputMessage.clear(); // clear stale vals left in the inputbuffer
     text_box_data.messagesVec.clear();
     settings_flags._clear_chat = false;
+}
+
+void Options::findNewSession() {
+    if(!settings_flags._find_new_session) {
+        return;
+    }
+
+    settings_flags._clear_chat = true;
+    view_flags._toggle_introduction_view = true;
+    settings_flags._find_new_session = false;
 }
