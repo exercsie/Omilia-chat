@@ -59,15 +59,15 @@ int main() {
         Views::LogView();
 
         // Chatroom start up
-        templateErrorHandling(ChatRoomStartUp::enterUsername());
-        templateErrorHandling(ChatRoomStartUp::enterChatRoomName());
-        templateErrorHandling(ChatRoomStartUp::enterPortNumber());
-        templateErrorHandling(ChatRoomStartUp::enterIP());
+        optionalLogHandling(ChatRoomStartUp::enterUsername());
+        optionalLogHandling(ChatRoomStartUp::enterChatRoomName());
+        optionalLogHandling(ChatRoomStartUp::enterPortNumber());
+        optionalLogHandling(ChatRoomStartUp::enterIP());
         Connection::startConnectionServer();
         Connection::startConnectionClient();
         TextBox::TextBoxMainView();
         Settings::SettingsMainView();
-        Options::clearChat();
+        optionalLogHandling(Options::clearChat());
         Options::findNewSession();
 
         ImGui::Render();

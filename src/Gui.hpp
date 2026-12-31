@@ -145,12 +145,17 @@ namespace Style {
 }
 
 template<typename T, typename Y>
-bool templateErrorHandling(const std::expected<T, Y>& result) {
+void expectedLogHandling(const std::expected<T, Y>& result) {
     if(!result) {
         std::string errorMessage = std::format("[ERROR]: {}", result.error());
         user_data.logs.push_back({ errorMessage } );
-        return false;
     }
+}
 
-    return true;
+template<typename T>
+void optionalLogHandling(const std::optional<T>& result) {
+    if(result) {
+        std::string successMessage = std::format("{}", *result);
+        user_data.logs.push_back({ successMessage });
+    }
 }

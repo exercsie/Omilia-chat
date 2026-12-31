@@ -1,5 +1,8 @@
 #pragma once
 
+#include <optional>         // std::optional
+#include <string>           // std::string
+
 namespace Settings {
     void SettingsMainView();
     void SettingsSideBar();
@@ -11,7 +14,7 @@ namespace Options {
     void showNumberOfActiveWindows();
     void showChatRoomName();
     void showNumOfUsersConnected();
-    void clearChat();
+    [[nodiscard]] std::optional<std::string> clearChat();
     void findNewSession();
     void showConnectedToUsername();
 }

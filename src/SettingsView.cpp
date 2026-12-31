@@ -2,6 +2,9 @@
 #include "Gui.hpp"
 #include "SettingsView.hpp"
 
+#include <optional>             // std::optional
+#include <string>               // std::string
+
 void Settings::SettingsMainView() {
     if(!view_flags._toggle_settings_main_view) {
         return;
@@ -105,14 +108,15 @@ void Options::showNumOfUsersConnected() {
     ImGui::Text("Users connected: %d", 2); // hardcode 2 for now
 }
 
-void Options::clearChat() {
+std::optional<std::string> Options::clearChat() {
     if(!settings_flags._clear_chat) {
-        return;
+        return std::nullopt;
     }
 
     text_box_data.inputMessage.clear(); // clear stale vals left in the inputbuffer
     text_box_data.messagesVec.clear();
     settings_flags._clear_chat = false;
+    return "[SUCCESS] Chat cleared successfully!";
 }
 
 void Options::findNewSession() {

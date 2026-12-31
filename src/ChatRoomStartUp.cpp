@@ -3,7 +3,7 @@
 #include "../Dependencies/imgui/misc/cpp/imgui_stdlib.h"
 
 #include <print>            // std::println
-#include <expected>         // std::unexpected, std::expected
+#include <optional>         // std::optional
 #include <string>           // std::string
 
 void ChatRoomStartUp::IntroductionView() {
@@ -52,7 +52,7 @@ void ChatRoomStartUp::IntroductionView() {
     ImGui::End();
 }
 
-std::expected<bool, std::string> ChatRoomStartUp::enterUsername() {
+std::optional<std::string> ChatRoomStartUp::enterUsername() {
     if(chat_room_flags._toggle_enter_user_name_input_popup) {
         ImGui::OpenPopup("Username input");
         chat_room_flags._toggle_enter_user_name_input_popup = false;
@@ -67,7 +67,7 @@ std::expected<bool, std::string> ChatRoomStartUp::enterUsername() {
         if(ImGui::InputTextWithHint("##", "Enter username", &user_data.usernameBuffer, ImGuiInputTextFlags_EnterReturnsTrue)) {
             if(user_data.usernameBuffer.empty()) {
                 ImGui::EndPopup();
-                return std::unexpected("You cannot enter an empty username!");
+                return "[ERROR] You cannot enter an empty username!";
             }
         
             user_data.localUserName = user_data.usernameBuffer;
@@ -89,10 +89,10 @@ std::expected<bool, std::string> ChatRoomStartUp::enterUsername() {
         ImGui::EndPopup();
     }
 
-    return true;
+    return std::nullopt;
 }
 
-std::expected<bool, std::string> ChatRoomStartUp::enterChatRoomName() {
+std::optional<std::string> ChatRoomStartUp::enterChatRoomName() {
     if(chat_room_flags._toggle_chat_room_name_input_popup) {
         ImGui::OpenPopup("Chatroom name");
         chat_room_flags._toggle_chat_room_name_input_popup = false;
@@ -112,7 +112,7 @@ std::expected<bool, std::string> ChatRoomStartUp::enterChatRoomName() {
         if(ImGui::InputTextWithHint("##", "Enter chatroom name", &text_box_data.buffer, ImGuiInputTextFlags_EnterReturnsTrue)) {
             if(text_box_data.buffer.empty()) {
                 ImGui::EndPopup();
-                return std::unexpected("You cannot enter an empty chatroom name!");
+                return "[ERROR] You cannot enter an empty chatroom name!";
             }
 
             text_box_data.chatRoomName = text_box_data.buffer;
@@ -125,10 +125,10 @@ std::expected<bool, std::string> ChatRoomStartUp::enterChatRoomName() {
         ImGui::EndPopup();
     }
 
-    return true;
+    return std::nullopt;
 }
 
-std::expected<bool, std::string> ChatRoomStartUp::enterPortNumber() {
+std::optional<std::string> ChatRoomStartUp::enterPortNumber() {
     if(chat_room_flags._toggle_chat_room_port_number_input_popup) {
         ImGui::OpenPopup("Chatroom port");
         chat_room_flags._toggle_chat_room_port_number_input_popup = false;
@@ -143,7 +143,7 @@ std::expected<bool, std::string> ChatRoomStartUp::enterPortNumber() {
         if(ImGui::InputInt("##", &text_box_data.intBuffer, 1, 100, ImGuiInputTextFlags_EnterReturnsTrue)) {
             if(!(text_box_data.intBuffer > 0 && text_box_data.intBuffer <= 65535)) { // ports use unsigned 16bit integers
                 ImGui::EndPopup();
-                return std::unexpected("Please enter a port between 1 and 65535");
+                return "[ERROR] Please enter a port between 1 and 65535";
             }
             
             text_box_data.port = text_box_data.intBuffer;
@@ -166,10 +166,10 @@ std::expected<bool, std::string> ChatRoomStartUp::enterPortNumber() {
         ImGui::EndPopup();
     }
 
-    return true;
+    return std::nullopt;
 }
 
-std::expected<bool, std::string> ChatRoomStartUp::enterIP() {
+std::optional<std::string> ChatRoomStartUp::enterIP() {
     if(chat_room_flags._toggle_chat_room_ip_input_popup) {
         ImGui::OpenPopup("Chatroom IP");
         chat_room_flags._toggle_chat_room_ip_input_popup = false;
@@ -184,7 +184,7 @@ std::expected<bool, std::string> ChatRoomStartUp::enterIP() {
         if(ImGui::InputTextWithHint("##", "Enter IP", &text_box_data.buffer, ImGuiInputTextFlags_EnterReturnsTrue)) {
             if(text_box_data.buffer.empty()) {
                 ImGui::EndPopup();
-                return std::unexpected("You cannot enter an empty IP!");
+                return "[ERROR] You cannot enter an empty IP!";
             }
             
             text_box_data.ip = text_box_data.buffer;
@@ -197,5 +197,5 @@ std::expected<bool, std::string> ChatRoomStartUp::enterIP() {
         ImGui::EndPopup();
     }
 
-    return true;
+    return std::nullopt;
 }

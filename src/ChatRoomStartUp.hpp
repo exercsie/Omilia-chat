@@ -1,12 +1,12 @@
 #pragma once
 
-#include <expected>        // std::unexpected, std::expected
+#include <optional>        // std::optional
 #include <string>          // std::string
 
 namespace ChatRoomStartUp {
     void IntroductionView();
-    [[nodiscard]] std::expected<bool, std::string> enterUsername();
-    [[nodiscard]] std::expected<bool, std::string> enterChatRoomName();
-    [[nodiscard]] std::expected<bool, std::string> enterPortNumber();
-    [[nodiscard]] std::expected<bool, std::string> enterIP();
+    [[nodiscard]] std::optional<std::string> enterUsername();
+    [[nodiscard]] std::optional<std::string> enterChatRoomName();
+    [[nodiscard]] std::optional<std::string> enterPortNumber();
+    [[nodiscard]] std::optional<std::string> enterIP();
 }
