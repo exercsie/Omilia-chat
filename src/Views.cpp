@@ -37,6 +37,7 @@ void Views::SideBarView() {
         settings_flags._clear_chat = true;
         Connection::closeConnection();
         view_flags._toggle_introduction_view = true;
+        optionalLogHandling(std::optional<std::string>("[SUCCESS] Chat exited successfully!"));
     }
 
     ImGui::End();

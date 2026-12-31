@@ -4,6 +4,7 @@
 #include "Server/ServerStartUp.hpp"
 
 #include <array>            // std::array
+#include <optional>         // std::optional
 #include <poll.h>           // poll
 #include <memory>           // std::unique_ptr, std::make_unique
 #include <string_view>      // std::string_view
@@ -35,8 +36,13 @@ void Connection::startConnectionClient() {
     chat_room_flags._receive_chat_room_name = true;
 }
 
-void Connection::sendMessage(char* msg, int size) {
-    send(fd, msg, size, 0);
+bool Connection::sendMessage(char* msg, int size) {
+    std::int64_t bytesSent = send(fd, msg, size, 0);
+    if(bytesSent > 0) {
+        return true;
+    }
+
+    return false;
 }
 
 std::array<char, MainTextDataConstants::BUFFERSIZE> Connection::recvMessage() {
@@ -67,7 +73,13 @@ bool Connection::remoteSettingsApplier(std::string_view msg) {
     }
 
     if(msg.starts_with(settings_buffer_flags._change_username)) {
+        const std::string oldOtherUsernameForComparison{ user_data.otherUserName };
         user_data.otherUserName = msg.substr(sizeof(settings_buffer_flags._change_username));
+        if(user_data.otherUserName != oldOtherUsernameForComparison) {
+            optionalLogHandling(std::optional<std::string>(std::format("[SUCCESS]: User {} changed their username to {}", oldOtherUsernameForComparison,
+                 user_data.otherUserName)));
+        }
+
         return true;
     }
 

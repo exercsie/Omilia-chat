@@ -68,7 +68,7 @@ int main() {
         TextBox::TextBoxMainView();
         Settings::SettingsMainView();
         optionalLogHandling(Options::clearChat());
-        Options::findNewSession();
+        optionalLogHandling(Options::findNewSession());
 
         ImGui::Render();
         glClear(GL_COLOR_BUFFER_BIT);

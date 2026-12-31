@@ -48,10 +48,25 @@ void Settings::SettingsSideBar() {
 void Settings::SettingsView() {
     ImGui::BeginChild("Settings View", ImVec2(SubMeasurements::settings_view_width_(), SubMeasurements::settings_view_height_()));
     if(view_flags._toggle_settings_statistics_view) {
-        ImGui::Checkbox("Show FPS", &settings_flags._show_fps);
-        ImGui::Checkbox("Show num of active windows", &settings_flags._show_number_of_active_windows);
-        ImGui::Checkbox("Show number of connected users", &settings_flags._show_num_of_users_connected);
-        ImGui::Checkbox("Show connected usernames", &settings_flags._show_currently_connected_to_user);
+        if(ImGui::Checkbox("Show FPS", &settings_flags._show_fps)) {
+            optionalLogHandling(std::optional<std::string>(settings_flags._show_fps ? "[SUCCESS]: FPS visible!" : "[SUCCESS]: FPS hidden!"));
+        }
+
+        if(ImGui::Checkbox("Show num of active windows", &settings_flags._show_number_of_active_windows)) {
+            optionalLogHandling(std::optional<std::string>(settings_flags._show_number_of_active_windows 
+                ? "[SUCCESS]: Number of active windows visible!" : "[SUCCESS]: Number of active windows hidden!"));
+        }
+
+        if(ImGui::Checkbox("Show number of connected users", &settings_flags._show_num_of_users_connected)) {
+            optionalLogHandling(std::optional<std::string>(settings_flags._show_num_of_users_connected ? "[SUCCESS]: Number of users visible!" 
+                : "[SUCCESS]: Number of users hidden!"));
+        }
+
+        if(ImGui::Checkbox("Show connected usernames", &settings_flags._show_currently_connected_to_user)) {
+            optionalLogHandling(std::optional<std::string>(settings_flags._show_currently_connected_to_user ? "[SUCCESS]: Username connected to visible!" 
+                : "[SUCCESS]: Username connected to hidden!"));
+        }
+
         ImGui::Checkbox("Show logs", &view_flags._toggle_log_view);
     }
 
@@ -60,6 +75,8 @@ void Settings::SettingsView() {
         if(ImGui::Checkbox("Hide chatroom name", &settings_flags._hide_chat_room_name)) {
             Connection::sendMessage(settings_flags._hide_chat_room_name ? settings_buffer_flags._flag_hide_chat_room_name_1
                 : settings_buffer_flags._flag_hide_chat_room_name_0, sizeof(settings_buffer_flags._flag_hide_chat_room_name_1));
+
+            optionalLogHandling(std::optional<std::string>(settings_flags._hide_chat_room_name ? "[SUCCESS] Chatroom name hidden!" : "[SUCCESS] Chatroom name visible!"));
         }
 
         if(ImGui::Button("Clear chat")) {
@@ -119,9 +136,9 @@ std::optional<std::string> Options::clearChat() {
     return "[SUCCESS] Chat cleared successfully!";
 }
 
-void Options::findNewSession() {
+std::optional<std::string> Options::findNewSession() {
     if(!settings_flags._find_new_session) {
-        return;
+        return std::nullopt;
     }
 
     text_box_data.port = 0;
@@ -129,6 +146,7 @@ void Options::findNewSession() {
     settings_flags._clear_chat = true;
     view_flags._toggle_introduction_view = true;
     settings_flags._find_new_session = false;
+    return "[SUCCESS] Chat exited successfully!";
 }
 
 void Options::showConnectedToUsername() {

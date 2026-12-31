@@ -37,7 +37,7 @@ void TextBox::TextBoxMainView() {
     ImGui::SetCursorPosY(MainMeasurements::text_box_input_pos_y_());
     if(ImGui::InputTextWithHint("##", "Type here to chat with friends!", &text_box_data.inputMessage, ImGuiInputTextFlags_EnterReturnsTrue)) {
         if(!text_box_data.inputMessage.empty()) {
-            sendMessage();
+            optionalLogHandling(sendMessage());
 
             // if you type /flag:changeUsername "name" it will auto set your username without adding it to the msgs
             if(text_box_data.inputMessage.starts_with(settings_buffer_flags._change_username)) {
@@ -59,7 +59,7 @@ void TextBox::TextBoxMainView() {
 void TextBox::textBox() {
     ImGui::BeginChild("Actual textbox", ImVec2(MainMeasurements::text_box_width_(), MainMeasurements::text_box_height_()), true);
     
-    receiveMessage();
+    optionalLogHandling(receiveMessage());
 
     // Display client and server messages together
     for(const auto& messages : text_box_data.messagesVec) {
@@ -132,32 +132,37 @@ void TextBox::receiveChatRoomName() {
     }
 }
 
-void TextBox::sendMessage() {
-    Connection::sendMessage(text_box_data.inputMessage.data(), text_box_data.inputMessage.length());
+std::optional<std::string> TextBox::sendMessage() {
+    if(!Connection::sendMessage(text_box_data.inputMessage.data(), text_box_data.inputMessage.length())) {
+        return std::nullopt;
+    }
+
+    return std::format("[SUCCESS]: User [{}] sent: {}", user_data.localUserName, text_box_data.inputMessage);
 }
 
-void TextBox::receiveMessage() {
+std::optional<std::string> TextBox::receiveMessage() {
     const bool connected = chat_room_flags._is_server || chat_room_flags._is_client;
     if(connected && !chat_room_flags._user_name_exchange_finished) {
-        return; // username handshake in progress
+        return std::nullopt; // username handshake in progress
     }
 
     if(!Connection::hasIncomingMessage()) {
-        return;
+        return std::nullopt;
     }
 
     std::array<char, MainTextDataConstants::BUFFERSIZE> msg = Connection::recvMessage();
     text_box_data.buffer = msg.data();
 
     if(text_box_data.buffer.empty()) {
-        return;
+        return std::nullopt;
     }
     
     std::println("You received {}", text_box_data.buffer);
     if(Connection::remoteSettingsApplier(text_box_data.buffer)) {
-        return;
+        return std::nullopt;
     }
 
     text_box_data.messagesVec.emplace_back(std::format("[{}] {}", user_data.otherUserName, text_box_data.buffer)); // add to shared vec
+    return std::format("[SUCCESS]: User [{}] received: {}", user_data.localUserName ,text_box_data.buffer);
     text_box_data.buffer.clear(); // clear buffer to save space and prevent stale vals
 }

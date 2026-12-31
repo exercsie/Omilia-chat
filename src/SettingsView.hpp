@@ -15,6 +15,6 @@ namespace Options {
     void showChatRoomName();
     void showNumOfUsersConnected();
     [[nodiscard]] std::optional<std::string> clearChat();
-    void findNewSession();
+    [[nodiscard]] std::optional<std::string> findNewSession();
     void showConnectedToUsername();
 }
