@@ -8,9 +8,9 @@ void ChatRoomStartUp::IntroductionView() {
     ImGui::SetNextWindowPos(ImVec2(0.0f, MainMeasurements::menu_bar_height_));
     ImGui::SetNextWindowSize(ImVec2(MainMeasurements::displaySize().x, MainMeasurements::text_box_main_view_height_()));
     ImGui::Begin("Intro", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar
-        | ImGuiWindowFlags_NoBringToFrontOnFocus);
+        | ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoTitleBar);
 
-    ImGui::SetCursorPos(ImVec2(MainMeasurements::displaySize().x - 300.0f, MainMeasurements::menu_bar_height_));
+    ImGui::SetCursorPos(ImVec2(MainMeasurements::displaySize().x - 300.0f, MainMeasurements::menu_bar_height_ - 25.0f));
     ImGui::Text("PORT %d", text_box_data.port);
     ImGui::SameLine();
     ImGui::Text("Chatroom name: %s", text_box_data.chatRoomName.data());
