@@ -1,9 +1,10 @@
+#include "../Dependencies/imgui/imgui.h"
+#include "../Dependencies/imgui/misc/cpp/imgui_stdlib.h"
 #include "ChatRoomStartUp.hpp"
 #include "Gui.hpp"
-#include "../Dependencies/imgui/misc/cpp/imgui_stdlib.h"
 
-#include <print>            // std::println
 #include <optional>         // std::optional
+#include <print>            // std::println
 #include <string>           // std::string
 
 void ChatRoomStartUp::IntroductionView() {

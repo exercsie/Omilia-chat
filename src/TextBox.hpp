@@ -1,7 +1,7 @@
 #pragma once
 
-#include <optional>
-#include <string>
+#include <optional>         // std::optional
+#include <string>           // std::string
 
 namespace TextBox {
     void TextBoxMainView();
@@ -10,6 +10,6 @@ namespace TextBox {
     void receiveUsername();
     void sendChatRoomName();
     void receiveChatRoomName();
-    std::optional<std::string> sendMessage();
-    std::optional<std::string> receiveMessage();
+    [[nodiscard]] std::optional<std::string> sendMessage();
+    [[nodiscard]] std::optional<std::string> receiveMessage();
 }

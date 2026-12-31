@@ -1,13 +1,17 @@
-#include "Gui.hpp"
 #include "Client/ClientStartUp.hpp"
 #include "Connection.hpp"
+#include "Gui.hpp"
 #include "Server/ServerStartUp.hpp"
 
 #include <array>            // std::array
+#include <cstdint>          // std::int64_t
+#include <format>           // std::format
+#include <memory>           // std::unique_ptr, std::make_unique
 #include <optional>         // std::optional
 #include <poll.h>           // poll
-#include <memory>           // std::unique_ptr, std::make_unique
+#include <string>           // std::string
 #include <string_view>      // std::string_view
+#include <sys/socket.h>     // send, recv
 
 namespace ptrs {
     std::unique_ptr<Server> server;

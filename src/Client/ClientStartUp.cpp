@@ -2,8 +2,10 @@
 #include "ClientStartUp.hpp"
 
 #include <arpa/inet.h>      // inet_pton
+#include <cstdlib>          // std::exit
 #include <cstring>          // memset
 #include <iostream>         // std::cerr
+#include <netinet/in.h>     // sockaddr_in, htons
 #include <print>            // std::print
 #include <sys/socket.h>     // AF_INET, connet, socket
 #include <unistd.h>         // close

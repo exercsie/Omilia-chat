@@ -5,10 +5,9 @@
 #include "../Dependencies/imgui/misc/cpp/imgui_stdlib.h"
 
 #include <array>            // std::array
+#include <format>           // std::format
 #include <print>            // std::println
 #include <string>           // std::string
-#include <unistd.h>         // sleep()
-#include <vector>           // std::vector
 
 void TextBox::TextBoxMainView() {
     ImGui::SetNextWindowPos(ImVec2(MainMeasurements::side_bar_width_(), MainMeasurements::menu_bar_height_));

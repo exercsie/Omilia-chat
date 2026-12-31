@@ -1,7 +1,11 @@
+#include "Connection.hpp"
 #include "Gui.hpp"
 #include "SettingsView.hpp"
 #include "Views.hpp"
-#include "Connection.hpp"
+
+#include <cstdlib>          // std::exit
+#include <optional>         // std::optional
+#include <string>           // std::string
 
 void Views::MenuBarView() {
     if(ImGui::BeginMainMenuBar()) {
@@ -12,7 +16,7 @@ void Views::MenuBarView() {
             
             if(ImGui::MenuItem("Exit")) {
                 Connection::sendMessage(settings_buffer_flags._find_new_session_flag, sizeof(settings_buffer_flags._find_new_session_flag)); // tell other user to go to main menu
-                exit(0);
+                std::exit(0);
             }
 
             ImGui::EndMenu();

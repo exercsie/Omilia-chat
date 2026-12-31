@@ -10,7 +10,7 @@ namespace Connection {
     void startConnectionServer();
     void startConnectionClient();
     bool sendMessage(char* msg, int size);
-    std::array<char, MainTextDataConstants::BUFFERSIZE> recvMessage();
+    [[nodiscard]] std::array<char, MainTextDataConstants::BUFFERSIZE> recvMessage();
     bool remoteSettingsApplier(std::string_view msg);
     bool hasIncomingMessage();
     void closeConnection();

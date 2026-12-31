@@ -5,6 +5,7 @@
 #include <cstdint>          // std::uint32_t
 #include <expected>         // std::expected
 #include <format>           // std::format
+#include <optional>         // std::optional
 #include <string>           // std::string
 #include <vector>           // std::vector
 
