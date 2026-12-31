@@ -41,3 +41,17 @@ void Views::SideBarView() {
 
     ImGui::End();
 }
+
+void Views::LogView() {
+    if(!view_flags._toggle_log_view) {
+        return;
+    }
+
+
+    ImGui::Begin("Logs", &view_flags._toggle_log_view);
+    for(const auto& it : user_data.logs) {
+        ImGui::TextUnformatted(it.c_str());
+    }
+
+    ImGui::End();
+}

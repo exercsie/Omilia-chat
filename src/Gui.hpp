@@ -3,6 +3,8 @@
 #include "../Dependencies/imgui/imgui.h"
 
 #include <cstdint>          // std::uint32_t
+#include <expected>         // std::expected
+#include <format>           // std::format
 #include <string>           // std::string
 #include <vector>           // std::vector
 
@@ -30,6 +32,7 @@ struct ViewFlags {
     bool _toggle_settings_main_view{ false };
     bool _toggle_settings_statistics_view{ false };
     bool _toggle_settings_miscellaneous_view{ false };
+    bool _toggle_log_view{ false };
 };
 
 struct ChatRoomFlags {
@@ -65,6 +68,7 @@ struct MainTextData {
 };
 
 struct UserData {
+    std::vector<std::string> logs;
     std::string usernameBuffer{};
     std::string localUserName{};
     std::string otherUserName{};
@@ -138,4 +142,15 @@ namespace Style {
 
         return io.Fonts->AddFontFromMemoryTTF(fontData, fontLength, size, &cfg);
     }
+}
+
+template<typename T, typename Y>
+bool templateErrorHandling(const std::expected<T, Y>& result) {
+    if(!result) {
+        std::string errorMessage = std::format("[ERROR]: {}", result.error());
+        user_data.logs.push_back({ errorMessage } );
+        return false;
+    }
+
+    return true;
 }

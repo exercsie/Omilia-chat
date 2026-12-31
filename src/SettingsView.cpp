@@ -49,6 +49,7 @@ void Settings::SettingsView() {
         ImGui::Checkbox("Show num of active windows", &settings_flags._show_number_of_active_windows);
         ImGui::Checkbox("Show number of connected users", &settings_flags._show_num_of_users_connected);
         ImGui::Checkbox("Show connected usernames", &settings_flags._show_currently_connected_to_user);
+        ImGui::Checkbox("Show logs", &view_flags._toggle_log_view);
     }
 
     if(view_flags._toggle_settings_miscellaneous_view) {

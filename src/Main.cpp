@@ -52,16 +52,20 @@ int main() {
         if(view_flags._toggle_introduction_view) {
             ChatRoomStartUp::IntroductionView();
         }
+        
+        // Views
+        Views::MenuBarView();
+        Views::SideBarView();
+        Views::LogView();
 
-        ChatRoomStartUp::enterUsername();
-        ChatRoomStartUp::enterChatRoomName();
-        ChatRoomStartUp::enterPortNumber();
-        ChatRoomStartUp::enterIP();
+        // Chatroom start up
+        templateErrorHandling(ChatRoomStartUp::enterUsername());
+        templateErrorHandling(ChatRoomStartUp::enterChatRoomName());
+        templateErrorHandling(ChatRoomStartUp::enterPortNumber());
+        templateErrorHandling(ChatRoomStartUp::enterIP());
         Connection::startConnectionServer();
         Connection::startConnectionClient();
         TextBox::TextBoxMainView();
-        Views::MenuBarView();
-        Views::SideBarView();
         Settings::SettingsMainView();
         Options::clearChat();
         Options::findNewSession();
