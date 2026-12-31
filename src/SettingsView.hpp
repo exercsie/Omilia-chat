@@ -13,4 +13,5 @@ namespace Options {
     void showNumOfUsersConnected();
     void clearChat();
     void findNewSession();
+    void showConnectedToUsername();
 }

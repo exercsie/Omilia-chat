@@ -48,6 +48,7 @@ void Settings::SettingsView() {
         ImGui::Checkbox("Show FPS", &settings_flags._show_fps);
         ImGui::Checkbox("Show num of active windows", &settings_flags._show_number_of_active_windows);
         ImGui::Checkbox("Show number of connected users", &settings_flags._show_num_of_users_connected);
+        ImGui::Checkbox("Show connected usernames", &settings_flags._show_currently_connected_to_user);
     }
 
     if(view_flags._toggle_settings_miscellaneous_view) {
@@ -123,4 +124,13 @@ void Options::findNewSession() {
     settings_flags._clear_chat = true;
     view_flags._toggle_introduction_view = true;
     settings_flags._find_new_session = false;
+}
+
+void Options::showConnectedToUsername() {
+    if(!settings_flags._show_currently_connected_to_user) {
+        return;
+    }
+
+    ImGui::SetCursorPosX(SubMeasurements::name_of_user_connected_to_());
+    ImGui::Text("Connected to: %s", user_data.otherUserName.data());
 }

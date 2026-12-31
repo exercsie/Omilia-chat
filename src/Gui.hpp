@@ -14,6 +14,7 @@ struct SettingsFlags {
     bool _clear_chat{ false };
     bool _show_num_of_users_connected{ true };
     bool _find_new_session{ false };
+    bool _show_currently_connected_to_user{ true };
 };
 
 struct SettingsBufferFlags {
@@ -110,12 +111,6 @@ namespace SubMeasurements {
     inline constexpr float settings_main_view_width_{ 1000.0f };
     inline constexpr float settings_main_view_height_{ 500.0f };
 
-    // Settings
-    static const float fps_pos_x_() { return MainMeasurements::displaySize().x - 75.0f; }
-    static const float active_windows_pos_x_() { return MainMeasurements::displaySize().x - 175.0f; }
-    static const float active_window_pos_x_without_fps_toggled_() { return fps_pos_x_() - 25.0f; }
-    static const float amount_of_users_connected_() { return fps_pos_x_() - 290.0f; }
-
     // Views
     static const float settings_sidebar_pos_x_() { return settings_main_view_pos_x_; }
     static const float settings_sidebar_pos_y_() { return settings_main_view_pos_y_; }
@@ -126,6 +121,13 @@ namespace SubMeasurements {
     static const float settings_view_pos_y_() { return settings_main_view_pos_y_; }
     static const float settings_view_width_() { return settings_main_view_width_ - settings_sidebar_width_(); }
     static const float settings_view_height_() { return settings_main_view_height_; }
+
+    // Settings
+    static const float fps_pos_x_() { return MainMeasurements::displaySize().x - 75.0f; }
+    static const float active_windows_pos_x_() { return MainMeasurements::displaySize().x - 175.0f; }
+    static const float active_window_pos_x_without_fps_toggled_() { return fps_pos_x_() - 25.0f; }
+    static const float amount_of_users_connected_() { return MainMeasurements::text_box_width_() - 180.0f; }
+    static const float name_of_user_connected_to_() { return MainMeasurements::text_box_width_() / 2.2; }
 }
 
 namespace Style {

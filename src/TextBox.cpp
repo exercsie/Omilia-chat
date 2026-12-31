@@ -24,6 +24,12 @@ void TextBox::TextBoxMainView() {
     }
 
     Options::showNumOfUsersConnected();
+
+    if(settings_flags._show_currently_connected_to_user) {
+        ImGui::SameLine();
+    }
+    
+    Options::showConnectedToUsername();
     sendChatRoomName();
     receiveChatRoomName();
     textBox();
