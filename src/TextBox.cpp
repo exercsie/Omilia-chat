@@ -153,4 +153,5 @@ void TextBox::receiveMessage() {
     }
 
     text_box_data.messagesVec.emplace_back(std::format("[{}] {}", user_data.otherUserName, text_box_data.buffer)); // add to shared vec
+    text_box_data.buffer.clear(); // clear buffer to save space and prevent stale vals
 }

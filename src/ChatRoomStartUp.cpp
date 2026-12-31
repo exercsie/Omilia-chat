@@ -57,17 +57,16 @@ bool ChatRoomStartUp::enterUsername() {
     }
 
     bool close = true;
-    ImGui::SetItemDefaultFocus();
     if(ImGui::BeginPopupModal("Username input", &close)) {
-        ImGui::SetKeyboardFocusHere(); // Auto focus cursor on next popup
-        while(true) {
-            if(ImGui::InputTextWithHint("##", "Enter username", &user_data.usernameBuffer, ImGuiInputTextFlags_EnterReturnsTrue)) {
-                if(user_data.usernameBuffer.empty()) {
-                    continue;
-                }
+        if(ImGui::IsWindowAppearing()) { // check if the window is appearing before setting keyboard here every frame
+            ImGui::SetKeyboardFocusHere();
+        }
 
+        if(ImGui::InputTextWithHint("##", "Enter username", &user_data.usernameBuffer, ImGuiInputTextFlags_EnterReturnsTrue)) {
+            if(!user_data.usernameBuffer.empty()) {
                 user_data.localUserName = user_data.usernameBuffer;
                 user_data.usernameBuffer.clear();
+
                 std::println("Username: {}", user_data.localUserName);
                 ImGui::CloseCurrentPopup();
 
@@ -80,8 +79,6 @@ bool ChatRoomStartUp::enterUsername() {
                     chat_room_flags._toggle_chat_room_ip_input_popup = true;
                 }
             }
-
-            break;
         }
 
         ImGui::EndPopup();
@@ -98,13 +95,23 @@ bool ChatRoomStartUp::enterChatRoomName() {
 
     bool close = true;
     if(ImGui::BeginPopupModal("Chatroom name", &close)) {
-        ImGui::SetKeyboardFocusHere();
+        if(ImGui::IsWindowAppearing()) {
+            ImGui::SetKeyboardFocusHere();
+        }
+
+        if(text_box_data.port == 0) { // if a port has not been entered, clear the chat room name 
+            text_box_data.chatRoomName.clear(); // This assumes you cancelled the port input and would have to enter the chat room name again
+            text_box_data.intBuffer = 0; // clear old intBuffer if you didn't press enter
+        }
+
         if(ImGui::InputTextWithHint("##", "Enter chatroom name", &text_box_data.buffer, ImGuiInputTextFlags_EnterReturnsTrue)) {
-            text_box_data.chatRoomName = text_box_data.buffer;
-            text_box_data.buffer.clear();
-            std::println("Chatroom name {}", text_box_data.chatRoomName);
-            chat_room_flags._toggle_chat_room_port_number_input_popup = true;
-            ImGui::CloseCurrentPopup();
+            if(!text_box_data.buffer.empty()) {
+                text_box_data.chatRoomName = text_box_data.buffer;
+                text_box_data.buffer.clear();
+                std::println("Chatroom name {}", text_box_data.chatRoomName);
+                chat_room_flags._toggle_chat_room_port_number_input_popup = true;
+                ImGui::CloseCurrentPopup();
+            }
         }
             
         ImGui::EndPopup();
@@ -121,20 +128,27 @@ bool ChatRoomStartUp::enterPortNumber() {
 
     bool close = true;
     if(ImGui::BeginPopupModal("Chatroom port", &close)) {
-        ImGui::SetKeyboardFocusHere();
-        if(ImGui::InputInt("##", &text_box_data.port, 1, 100, ImGuiInputTextFlags_EnterReturnsTrue)) {
-            view_flags._toggle_introduction_view = false;
-            std::println("PORT: {}", text_box_data.port);
-            ImGui::CloseCurrentPopup();
+        if(ImGui::IsWindowAppearing()) {
+            ImGui::SetKeyboardFocusHere();
+        }
 
-            if(chat_room_flags._is_join_chat_room_event) {
-                chat_room_flags._toggle_start_connection_client = true;
-                chat_room_flags._is_client = true;
-                chat_room_flags._is_join_chat_room_event = false;
-            } else if(chat_room_flags._is_create_chat_room_event) {
-                chat_room_flags._toggle_start_connection_server = true;
-                chat_room_flags._is_server = true;
-                chat_room_flags._is_create_chat_room_event = false;
+        if(ImGui::InputInt("##", &text_box_data.intBuffer, 1, 100, ImGuiInputTextFlags_EnterReturnsTrue)) {
+            if(text_box_data.intBuffer > 0 && text_box_data.intBuffer <= 65535) { // ports use unsigned 16bit integers
+                text_box_data.port = text_box_data.intBuffer;
+                text_box_data.intBuffer = 0;
+                view_flags._toggle_introduction_view = false;
+                std::println("PORT: {}", text_box_data.port);
+                ImGui::CloseCurrentPopup();
+    
+                if(chat_room_flags._is_join_chat_room_event) {
+                    chat_room_flags._toggle_start_connection_client = true;
+                    chat_room_flags._is_client = true;
+                    chat_room_flags._is_join_chat_room_event = false;
+                } else if(chat_room_flags._is_create_chat_room_event) {
+                    chat_room_flags._toggle_start_connection_server = true;
+                    chat_room_flags._is_server = true;
+                    chat_room_flags._is_create_chat_room_event = false;
+                }
             }
         }
 
@@ -152,11 +166,18 @@ bool ChatRoomStartUp::enterIP() {
 
     bool close = true;
     if(ImGui::BeginPopupModal("Chatroom IP", &close)) {
-        ImGui::SetKeyboardFocusHere();
-        if(ImGui::InputTextWithHint("##", "Enter IP", &text_box_data.ip, ImGuiInputTextFlags_EnterReturnsTrue)) {
-            std::println("{}", text_box_data.ip);
-            chat_room_flags._toggle_chat_room_port_number_input_popup = true;    
-            ImGui::CloseCurrentPopup();
+        if(ImGui::IsWindowAppearing()) {
+            ImGui::SetKeyboardFocusHere();
+        }
+
+        if(ImGui::InputTextWithHint("##", "Enter IP", &text_box_data.buffer, ImGuiInputTextFlags_EnterReturnsTrue)) {
+            if(!text_box_data.buffer.empty()) {
+                text_box_data.ip = text_box_data.buffer;
+                text_box_data.buffer.clear();
+                std::println("{}", text_box_data.ip);
+                chat_room_flags._toggle_chat_room_port_number_input_popup = true;    
+                ImGui::CloseCurrentPopup();
+            }
         }
 
         ImGui::EndPopup();

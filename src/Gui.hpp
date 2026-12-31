@@ -60,6 +60,7 @@ struct MainTextData {
     std::string ip;
     std::string chatRoomName{};
     int port{};
+    int intBuffer{};
 };
 
 struct UserData {
