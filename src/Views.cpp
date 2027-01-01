@@ -16,6 +16,7 @@ void Views::MenuBarView() {
             
             if(ImGui::MenuItem("Exit")) {
                 Connection::sendMessage(settings_buffer_flags._find_new_session_flag, sizeof(settings_buffer_flags._find_new_session_flag)); // tell other user to go to main menu
+                Connection::closeConnection();
                 std::exit(0);
             }
 

@@ -145,6 +145,8 @@ std::optional<std::string> Options::findNewSession() {
     text_box_data.chatRoomName.clear();
     settings_flags._clear_chat = true;
     view_flags._toggle_introduction_view = true;
+    user_data.otherUserName.clear();
+    Connection::closeConnection();
     settings_flags._find_new_session = false;
     return "[SUCCESS] Chat exited successfully!";
 }

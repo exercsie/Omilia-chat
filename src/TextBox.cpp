@@ -136,7 +136,7 @@ std::optional<std::string> TextBox::sendMessage() {
         return std::nullopt;
     }
 
-    return std::format("[SUCCESS]: User [{}] sent: {}", user_data.localUserName, text_box_data.inputMessage);
+    return std::format("[SUCCESS]: User [{}] sent: '{}' to [{}]", user_data.localUserName, text_box_data.inputMessage, user_data.otherUserName);
 }
 
 std::optional<std::string> TextBox::receiveMessage() {
@@ -162,6 +162,6 @@ std::optional<std::string> TextBox::receiveMessage() {
     }
 
     text_box_data.messagesVec.emplace_back(std::format("[{}] {}", user_data.otherUserName, text_box_data.buffer)); // add to shared vec
-    return std::format("[SUCCESS]: User [{}] received: {}", user_data.localUserName ,text_box_data.buffer);
+    return std::format("[SUCCESS]: User [{}] received: '{}' from [{}]", user_data.localUserName ,text_box_data.buffer, user_data.otherUserName);
     text_box_data.buffer.clear(); // clear buffer to save space and prevent stale vals
 }
