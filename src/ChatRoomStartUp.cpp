@@ -48,6 +48,11 @@ void ChatRoomStartUp::IntroductionView() {
         } else {
             chat_room_flags._toggle_chat_room_ip_input_popup = true;
         }
+
+        // Clear chatroom name if you switch from create chatroom input to join chatroom
+        if(!text_box_data.chatRoomName.empty()) {
+            text_box_data.chatRoomName.clear();
+        }
     }
 
     ImGui::End();

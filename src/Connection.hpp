@@ -14,4 +14,5 @@ namespace Connection {
     bool remoteSettingsApplier(std::string_view msg);
     bool hasIncomingMessage();
     void closeConnection();
+    void destructPointers();
 }

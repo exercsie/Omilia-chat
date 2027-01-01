@@ -4,7 +4,6 @@
 #include "Views.hpp"
 
 #include <cstdlib>          // std::exit
-#include <optional>         // std::optional
 #include <string>           // std::string
 
 void Views::MenuBarView() {
@@ -16,7 +15,7 @@ void Views::MenuBarView() {
             
             if(ImGui::MenuItem("Exit")) {
                 Connection::sendMessage(settings_buffer_flags._find_new_session_flag, sizeof(settings_buffer_flags._find_new_session_flag)); // tell other user to go to main menu
-                Connection::closeConnection();
+                Connection::destructPointers();
                 std::exit(0);
             }
 
@@ -36,13 +35,8 @@ void Views::SideBarView() {
         | ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoTitleBar);
 
     if(ImGui::Button("Find a new chat")) {
-        text_box_data.chatRoomName.clear();
-        text_box_data.port = 0;
         Connection::sendMessage(settings_buffer_flags._find_new_session_flag, sizeof(settings_buffer_flags._find_new_session_flag)); // tell other user to go to main menu
-        settings_flags._clear_chat = true;
-        Connection::closeConnection();
-        view_flags._toggle_introduction_view = true;
-        optionalLogHandling(std::optional<std::string>("[SUCCESS] Chat exited successfully!"));
+        settings_flags._find_new_session = true;
     }
 
     ImGui::End();

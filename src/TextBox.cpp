@@ -110,11 +110,13 @@ void TextBox::sendChatRoomName() {
     }
 
     chat_room_flags._send_chat_room_name = false;
-
+    
     if(chat_room_flags._is_server) {
         Connection::sendMessage(text_box_data.chatRoomName.data(), text_box_data.chatRoomName.length());
         chat_room_flags._send_user_name = true;
     }
+    
+    std::println("Sent chatroom name: {}", text_box_data.chatRoomName);
 }
 
 void TextBox::receiveChatRoomName() {
@@ -129,6 +131,8 @@ void TextBox::receiveChatRoomName() {
         text_box_data.chatRoomName = msg.data();
         chat_room_flags._receive_user_name = true;
     }
+
+    std::println("Received chatroom name: {}", text_box_data.chatRoomName);
 }
 
 std::optional<std::string> TextBox::sendMessage() {
@@ -158,10 +162,11 @@ std::optional<std::string> TextBox::receiveMessage() {
     
     std::println("You received {}", text_box_data.buffer);
     if(Connection::remoteSettingsApplier(text_box_data.buffer)) {
+        text_box_data.buffer.clear();
         return std::nullopt;
     }
 
     text_box_data.messagesVec.emplace_back(std::format("[{}] {}", user_data.otherUserName, text_box_data.buffer)); // add to shared vec
-    return std::format("[SUCCESS]: User [{}] received: '{}' from [{}]", user_data.localUserName ,text_box_data.buffer, user_data.otherUserName);
     text_box_data.buffer.clear(); // clear buffer to save space and prevent stale vals
+    return std::format("[SUCCESS]: User [{}] received: '{}' from [{}]", user_data.localUserName, text_box_data.messagesVec.back(), user_data.otherUserName);
 }

@@ -156,7 +156,7 @@ void expectedLogHandling(const std::expected<T, Y>& result) {
 template<typename T>
 void optionalLogHandling(const std::optional<T>& result) {
     if(result) {
-        std::string successMessage = std::format("{}", *result);
+        const std::string successMessage = std::format("{}", *result);
         user_data.logs.push_back({ successMessage });
     }
 }

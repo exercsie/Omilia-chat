@@ -23,7 +23,7 @@ void Connection::startConnectionServer() {
         return;
     }
     
-    closeConnection();
+    destructPointers();
     ptrs::server = std::make_unique<Server>(text_box_data.port);
     chat_room_flags._toggle_start_connection_server = false;
     chat_room_flags._send_chat_room_name = true;
@@ -34,7 +34,7 @@ void Connection::startConnectionClient() {
         return;
     }
 
-    closeConnection();
+    destructPointers();
     ptrs::client = std::make_unique<Client>(text_box_data.ip, text_box_data.port);
     chat_room_flags._toggle_start_connection_client = false;
     chat_room_flags._receive_chat_room_name = true;
@@ -106,6 +106,21 @@ bool Connection::hasIncomingMessage() {
 }
 
 void Connection::closeConnection() {
+    destructPointers();
+    text_box_data.chatRoomName.clear();
+    user_data.otherUserName.clear();
+    text_box_data.port = 0;
+    if(!text_box_data.messagesVec.empty()) {
+        settings_flags._clear_chat = true;
+    } else if(!text_box_data.inputMessage.empty()) {
+        text_box_data.inputMessage.clear();
+    }
+
+    chat_room_flags._is_client = false; // reset both client and server status to false
+    chat_room_flags._is_server = false;
+}
+
+void Connection::destructPointers() {
     ptrs::client.reset();
     ptrs::server.reset();
     fd = -1;
