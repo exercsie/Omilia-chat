@@ -41,7 +41,7 @@ void TextBox::TextBoxMainView() {
             // if you type /flag:changeUsername "name" it will auto set your username without adding it to the msgs
             if(text_box_data.inputMessage.starts_with(settings_buffer_flags._change_username)) {
                 user_data.localUserName = text_box_data.inputMessage.substr(sizeof(settings_buffer_flags._change_username));
-            } else if(!Connection::remoteSettingsApplier(text_box_data.inputMessage)) { // if the input message is not a flag then add to chat
+            } else if(!TextBox::remoteSettingsApplier(text_box_data.inputMessage)) { // if the input message is not a flag then add to chat
                 text_box_data.messagesVec.emplace_back(std::format("[{}] {}", user_data.localUserName, text_box_data.inputMessage)); // add to shared vec
             }
 
@@ -59,7 +59,7 @@ void TextBox::textBox() {
     ImGui::BeginChild("Actual textbox", ImVec2(MainMeasurements::text_box_width_(), MainMeasurements::text_box_height_()), true);
     
     optionalLogHandling(receiveMessage());
-
+    text_box_data.buffer.clear(); // clear stale vals
     // Display client and server messages together
     for(const auto& messages : text_box_data.messagesVec) {
         ImGui::TextUnformatted(messages.c_str());
@@ -140,6 +140,12 @@ std::optional<std::string> TextBox::sendMessage() {
         return std::nullopt;
     }
 
+    // log the local user changing their username
+    if(text_box_data.inputMessage.starts_with(settings_buffer_flags._change_username)) {
+        const std::string newUser = text_box_data.inputMessage.substr(sizeof(settings_buffer_flags._change_username));
+        return std::format("[SUCCESS]: User [{}] changed their username to: '{}'", user_data.localUserName, newUser);
+    }
+
     return std::format("[SUCCESS]: User [{}] sent: '{}' to [{}]", user_data.localUserName, text_box_data.inputMessage, user_data.otherUserName);
 }
 
@@ -161,12 +167,46 @@ std::optional<std::string> TextBox::receiveMessage() {
     }
     
     std::println("You received {}", text_box_data.buffer);
-    if(Connection::remoteSettingsApplier(text_box_data.buffer)) {
+    if(TextBox::remoteSettingsApplier(text_box_data.buffer)) {
         text_box_data.buffer.clear();
         return std::nullopt;
     }
 
     text_box_data.messagesVec.emplace_back(std::format("[{}] {}", user_data.otherUserName, text_box_data.buffer)); // add to shared vec
-    text_box_data.buffer.clear(); // clear buffer to save space and prevent stale vals
-    return std::format("[SUCCESS]: User [{}] received: '{}' from [{}]", user_data.localUserName, text_box_data.messagesVec.back(), user_data.otherUserName);
+    return std::format("[SUCCESS]: User [{}] received: '{}' from [{}]", user_data.localUserName, text_box_data.buffer, user_data.otherUserName);
+}
+
+bool TextBox::remoteSettingsApplier(std::string_view msg) {
+    if(msg == settings_buffer_flags._flag_hide_chat_room_name_1) {
+        settings_flags._hide_chat_room_name = true;
+        return true;
+    }
+
+    if(msg == settings_buffer_flags._flag_hide_chat_room_name_0) {
+        settings_flags._hide_chat_room_name = false;
+        return true;
+    }
+
+    if(msg == settings_buffer_flags._clear_chat) {
+        settings_flags._clear_chat = true;
+        return true;
+    }
+
+    if(msg.starts_with(settings_buffer_flags._change_username)) {
+        const std::string oldOtherUsernameForComparison{ user_data.otherUserName };
+        user_data.otherUserName = msg.substr(sizeof(settings_buffer_flags._change_username));
+        if(user_data.otherUserName != oldOtherUsernameForComparison) {
+            optionalLogHandling(std::optional<std::string>(std::format("[SUCCESS]: User [{}] changed their username to: '{}'", oldOtherUsernameForComparison,
+                 user_data.otherUserName)));
+        }
+
+        return true;
+    }
+
+    if(msg == settings_buffer_flags._find_new_session_flag) {
+        settings_flags._find_new_session = true;
+        return true;
+    }
+
+    return false;
 }
